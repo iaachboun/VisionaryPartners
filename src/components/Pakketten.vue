@@ -1,103 +1,115 @@
 <template>
-  <section id="pakkettenColor" class="pb-20">
-    <div class="row text-left mb-12">
-      <h2 class="text-4xl mt-10 mb-10 px-8 sm:px-0"><strong class="text-[#D6FF01]">Onze</strong> pakketten</h2>
-      <p class="text-xl px-8 sm:px-0">Ontdek onze diverse pakketten die zijn ontworpen om aan al jouw behoeften te
-        voldoen. Of jij nu op
-        zoek bent naar een basisoptie of een uitgebreidere service, wij hebben het perfecte pakket voor u.</p>
+  <section id="pakketten" class="pakketten">
+    <div class="wrap">
+      <h2 class="kop-l">Wat heb je nodig?</h2>
+      <p class="intro">
+        Kies wat het dichtst bij je plan ligt, van een basissite tot een uitgebreide webshop.
+        24/7 support zit overal bij.
+      </p>
+
+      <ul class="lijst">
+        <li v-for="p in pakketten" :id="p.id" :key="p.naam" class="pakket" :class="{ 'pakket--doorlopend': p.id }">
+          <div class="wat">
+            <h3>{{ p.naam }}</h3>
+            <p>{{ p.voor }}</p>
+          </div>
+          <ul class="punten">
+            <li v-for="punt in p.punten" :key="punt">
+              <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
+                <path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.5"/>
+              </svg>
+              {{ punt }}
+            </li>
+          </ul>
+          <a href="#contact" class="knop vraag">{{ p.actie }}</a>
+        </li>
+      </ul>
     </div>
-    <div class="grid grid-cols-1 flex items-center lg:grid-cols-3 sm:grid-cols-2 xl:grid-cols-4 ml-auto">
-      <div class="bg-black rounded-3xl text-left w-70 m-auto mb-10 h-[490px] cursor-default">
-        <p class="pl-7 py-5 font-semibold text-2xl">E-Commerce</p>
-        <hr class="h-px border-0 bg-[#808080]">
-        <p class="pl-7 py-4 text-[#808080]"><i class="fa-solid fa-circle-check mr-4 text-white"></i>CMS systeem</p>
-        <p class="pl-7 py-4 text-[#808080]"><i class="fa-solid fa-circle-check mr-4 text-white"></i>Admin paneel</p>
-        <p class="pl-7 py-4 text-[#808080]"><i class="fa-solid fa-circle-check mr-4 text-white"></i>Statistieken</p>
-        <p class="pl-7 py-4 text-[#808080]"><i class="fa-solid fa-circle-check mr-4 text-white"></i>Bezorgdienst
-          integratie</p>
-        <p class="pl-7 py-4 text-[#808080]"><i class="fa-solid fa-circle-check mr-4 text-white"></i>Conversie gericht
-        </p>
-        <p class="pl-7 py-4 text-[#808080]"><i class="fa-solid fa-circle-check mr-4 text-white"></i>24/7 Support</p>
-        <hr class="h-px border-0 bg-[#808080]">
-        <br>
-        <router-link to="#contact"
-                     class="p-2 bg-[#D6FF01] text-black font-semibold px-20 mx-6 rounded-xl hover:bg-[#bfe308] transition duration-500 ease-in-out">
-          START NU
-        </router-link>
-      </div>
-
-      <div class="bg-black rounded-3xl text-left w-70 m-auto mb-10 h-[490px] cursor-default">
-        <p class="pl-7 py-5 font-semibold text-2xl">Website</p>
-        <hr class="h-px border-0 bg-[#808080]">
-        <p class="pl-7 py-4 text-[#808080]"><i class="fa-solid fa-circle-check mr-4 text-white"></i>Zakelijke mail</p>
-        <p class="pl-7 py-4 text-[#808080]"><i class="fa-solid fa-circle-check mr-4 text-white"></i>Mobiel
-          geoptimaliseerd</p>
-        <p class="pl-7 py-4 text-[#808080]"><i class="fa-solid fa-circle-check mr-4 text-white"></i>Social media
-          integratie</p>
-        <p class="pl-7 py-4 text-[#808080]"><i class="fa-solid fa-circle-check mr-4 text-white"></i>Google
-          geoptimaliseerd</p>
-        <p class="pl-7 py-4 text-[#808080]"><i class="fa-solid fa-circle-check mr-4 text-white"></i>24/7 Support</p>
-        <p class="pl-7 py-4 text-[#808080] select-none text-black">---</p>
-
-        <hr class="h-px border-0 bg-[#808080]">
-        <br>
-        <router-link to="#contact"
-                     class="p-2 bg-[#D6FF01] text-black font-semibold px-20 mx-6 rounded-xl hover:bg-[#bfe308] transition duration-500 ease-in-out">
-          START NU
-        </router-link>
-      </div>
-      <div class="bg-black rounded-3xl text-left w-70 m-auto mb-10 h-[490px] cursor-default">
-        <p class="pl-7 py-5 font-semibold text-2xl">App</p>
-        <hr class="h-px border-0 bg-[#808080]">
-        <p class="pl-7 py-4 text-[#808080]"><i class="fa-solid fa-circle-check mr-4 text-white"></i>Maatwerk</p>
-        <p class="pl-7 py-4 text-[#808080]"><i class="fa-solid fa-circle-check mr-4 text-white"></i>Voor elk apparaat
-        </p>
-        <p class="pl-7 py-4 text-[#808080]"><i class="fa-solid fa-circle-check mr-4 text-white"></i>Optimale snelheid
-        </p>
-        <p class="pl-7 py-4 text-[#808080]"><i class="fa-solid fa-circle-check mr-4 text-white"></i>Playstore/Appstore
-        </p>
-        <p class="pl-7 py-4 text-[#808080]"><i class="fa-solid fa-circle-check mr-4 text-white"></i>24/7 Support</p>
-        <p class="pl-7 py-4 text-[#808080] select-none text-black">---</p>
-        <hr class="h-px border-0 bg-[#808080]">
-        <br>
-        <router-link to="#contact"
-                     class="p-2 bg-[#D6FF01] text-black font-semibold px-20 mx-6 rounded-xl hover:bg-[#bfe308] transition duration-500 ease-in-out">
-          START NU
-        </router-link>
-      </div>
-
-      <div id="hosting" class="bg-black rounded-3xl text-left w-70 m-auto mb-10 h-[490px] cursor-default">
-        <p class="pl-7 py-5 font-semibold text-2xl">Hosting/Onderhoud</p>
-        <hr class="h-px border-0 bg-[#808080]">
-        <p class="pl-7 py-4 text-[#808080]"><i class="fa-solid fa-circle-check mr-4 text-white"></i>99.9% Uptime</p>
-        <p class="pl-7 py-4 text-[#808080]"><i class="fa-solid fa-circle-check mr-4 text-white"></i>Onbeperkt
-          dataverkeer</p>
-        <p class="pl-7 py-4 text-[#808080]"><i class="fa-solid fa-circle-check mr-4 text-white"></i>SSL certificaat</p>
-        <p class="pl-7 py-4 text-[#808080]"><i class="fa-solid fa-circle-check mr-4 text-white"></i>Maandelijkse
-          back-ups</p>
-        <p class="pl-7 py-4 text-[#808080]"><i class="fa-solid fa-circle-check mr-4 text-white"></i>Google optimalisatie
-        </p>
-        <p class="pl-7 py-4 text-[#808080]"><i class="fa-solid fa-circle-check mr-4 text-white"></i>24/7 Support</p>
-        <hr class="h-px border-0 bg-[#808080]">
-        <br>
-        <router-link to="#contact"
-                     class="p-2 bg-[#D6FF01] text-black font-semibold px-20 mx-6 rounded-xl hover:bg-[#bfe308] transition duration-500 ease-in-out">
-          START NU
-        </router-link>
-      </div>
-    </div>
-
-    <section id="diensten" class="pb-10" />
-
   </section>
 </template>
 
 <script>
 export default {
-  name: "Pakketten"
+  name: "Pakketten",
+  data() {
+    return {
+      pakketten: [
+        {
+          naam: "E-commerce",
+          voor: "Je wilt producten verkopen via je eigen webshop.",
+          punten: ["CMS-systeem", "Adminpaneel", "Statistieken", "Koppeling met bezorgdiensten", "Gericht op conversie", "24/7 support"],
+          actie: "Vraag een webshop aan"
+        },
+        {
+          naam: "Website",
+          voor: "Je wilt online laten zien wat je doet en gevonden worden.",
+          punten: ["Zakelijke mail", "Geoptimaliseerd voor mobiel", "Koppeling met social media", "Geoptimaliseerd voor Google", "24/7 support"],
+          actie: "Vraag een website aan"
+        },
+        {
+          naam: "App",
+          voor: "Je hebt een idee dat op de telefoon van je klant hoort.",
+          punten: ["Maatwerk", "Voor elk apparaat", "Optimale snelheid", "In de Play Store en App Store", "24/7 support"],
+          actie: "Vraag een app aan"
+        },
+        {
+          id: "hosting",
+          naam: "Hosting en onderhoud",
+          voor: "Je site staat er al en moet veilig en snel blijven draaien.",
+          punten: ["99,9% uptime", "Onbeperkt dataverkeer", "SSL-certificaat", "Maandelijkse back-ups", "Google-optimalisatie", "24/7 support"],
+          actie: "Vraag hosting aan"
+        }
+      ]
+    }
+  }
 }
 </script>
 
 <style scoped>
+.pakketten { background: var(--papier); color: #000; padding-block: 0; }
+.pakketten :focus-visible { outline-color: #000; }
+.intro { margin-top: 1.5rem; }
 
+.lijst { margin-top: clamp(2.5rem, 5vw, 4.5rem); }
+.pakket {
+  display: grid; gap: 1.5rem;
+  padding-block: clamp(2rem, 3.5vw, 3.25rem);
+  border-top: 2px solid #000;
+}
+h3 {
+  font-family: var(--kop); font-weight: 800; letter-spacing: -.035em;
+  font-size: clamp(2.1rem, 3.8vw, 3.5rem); line-height: 1;
+}
+.wat p { margin-top: .8rem; max-width: 24em; font-size: 1.125rem; line-height: 1.45; }
+
+.punten { display: grid; gap: .5rem 1.5rem; align-content: start; }
+.punten li { display: flex; gap: .6rem; line-height: 1.4; }
+.punten svg { flex: none; margin-top: .1rem; }
+
+.vraag { justify-self: start; background: #000; border-color: #000; color: #fff; }
+.vraag:hover { background: var(--lime); border-color: #000; color: #000; }
+
+/* hosting is geen bouwproject maar loopt door, dus een eigen vlak */
+.pakket--doorlopend {
+  border-top: 0;
+  background: var(--lime);
+  padding-bottom: clamp(3.5rem, 6vw, 5.5rem);
+  /* kleur loopt door tot de schermrand, ook op brede schermen */
+  box-shadow: 0 0 0 100vmax var(--lime);
+  clip-path: inset(0 -100vmax);
+}
+.pakket--doorlopend .vraag:hover { background: #fff; }
+
+@media (min-width: 30rem) {
+  .punten { grid-template: repeat(3, auto) / 1fr 1fr; grid-auto-flow: column; }
+}
+@media (min-width: 48rem) {
+  .pakket { grid-template-columns: 5fr 6fr; column-gap: 2.5rem; }
+  .vraag { grid-column: 2; }
+}
+@media (min-width: 75rem) {
+  .pakket { grid-template-columns: 4.5fr 6.5fr 15rem; align-items: start; }
+  .punten { padding-top: .5rem; }
+  .vraag { grid-column: 3; justify-self: stretch; padding-inline: 1rem; }
+}
 </style>

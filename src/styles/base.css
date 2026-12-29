@@ -1,0 +1,93 @@
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  src: url('../assets/fonts/bricolage-grotesque-latin-standard-normal.woff2') format('woff2');
+  font-weight: 200 800;
+  font-stretch: 75% 100%;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Instrument Sans';
+  src: url('../assets/fonts/instrument-sans-latin-wght-normal.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  --zwart: #000;
+  --bos: #08210d;      /* donkergroen vlak */
+  --gloed: #18c729;    /* groene gloed uit de oude site */
+  --lime: #d6ff01;     /* merkkleur */
+  --papier: #f2f7e9;   /* licht vlak */
+  --wit: #fff;
+  --grijs: #b4c1b3;    /* bijtekst op zwart */
+  --lijn: rgba(255, 255, 255, .18);
+
+  --kop: 'Bricolage Grotesque', 'Arial Narrow', sans-serif;
+  --tekst: 'Instrument Sans', 'Helvetica Neue', Arial, sans-serif;
+
+  --rand: clamp(1.25rem, 5vw, 5rem);      /* zijmarge */
+  --sectie: clamp(5rem, 11vw, 9.5rem);    /* ruimte boven en onder een sectie */
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--zwart);
+  color: var(--wit);
+  font-family: var(--tekst);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.vergrendeld { overflow: hidden; }
+
+h1, h2, h3, p, ul, ol, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+
+:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
+
+.wrap { width: 100%; max-width: 90rem; margin-inline: auto; padding-inline: var(--rand); }
+
+.kop-xl, .kop-l, .kop-m {
+  font-family: var(--kop);
+  font-weight: 800;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.kop-xl { font-size: clamp(3rem, 7.2vw, 7rem); line-height: .92; }
+.kop-l { font-size: clamp(2.4rem, 5vw, 4.5rem); line-height: .98; }
+.kop-m { font-size: clamp(1.5rem, 2.2vw, 2rem); line-height: 1.1; letter-spacing: -.02em; }
+
+.intro { font-size: clamp(1.1rem, 1.4vw, 1.3rem); line-height: 1.5; max-width: 36em; }
+
+.knop {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: .7rem 1.6rem;
+  border: 2px solid var(--lime);
+  border-radius: 99rem;
+  background: var(--lime);
+  color: #000;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color .2s, color .2s, border-color .2s;
+}
+.knop:hover { background: #fff; border-color: #fff; }
+.knop--lijn { background: transparent; color: var(--wit); border-color: var(--lijn); }
+.knop--lijn:hover { background: transparent; border-color: var(--lime); color: var(--lime); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

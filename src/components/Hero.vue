@@ -1,87 +1,124 @@
 <template>
-  <section class="pb-20">
-    <div class="grid grid-cols-1 flex items-center px-8 sm:px-0 sm:grid-cols-2 m-auto w-full pt-10 sm:pt-32">
-      <div class="flex-col">
-        <!--      <h2 class="text-5xl sm:text-7xl text-left leading-tight sm:leading-normal font-bold">-->
-        <!--        Super Snel Jouw Website Of App <strong class="text-[#D6FF01]">Online!</strong>-->
-        <!--      </h2>-->
-        <h1 class=" lg:-mt-40 text-6xl sm:text-7xl text-left leading-tight sm:leading-normal font-bold min-h-[350px] typed-header">
-          <VueTyped
-              :strings="['test', 'Supersnel jouw website of app online!']"
-              :typeSpeed="25"
-              :backSpeed="120"
-              :loop="true"
-              :loop-count="4"
-              :backDelay="3000"
-          >
-            <!-- The element where the typed text will appear -->
-            <span v-typed-js></span>
-          </VueTyped>
-        </h1>
-        <p class="text-lg sm:text-xl text-left mt-8">Met ons hoog opgeleid team staat jouw website of app binnen 2 weken
-          online. Ons
-          team bestaat
-          uit programmeurs met minstens 8 jaar aan ervaring en kennis in hun vak gebied!</p>
-        <router-link to="#contact"
-                     class="custom-button w-fit bg-[#D6FF01] text-black py-3 px-5 rounded-full mt-5 font-bold flex items-center hover:bg-[#bfe308] transition duration-500 ease-in-out">
-          <span>NEEM CONTACT OP</span>
-          <i class="fa-solid fa-arrow-right text-3xl pl-8 arrow"></i>
-        </router-link>
-
-      </div>
-      <div class=" mt-5">
-          <img src="@/assets/img/visionarypartnersphone3.0.png" class="m-auto w-[400px] max-w-[60%]">
+  <section id="top" class="hero">
+    <div class="wrap hero__tekst">
+      <h1 class="kop-xl">Supersnel je website of app online</h1>
+      <div class="hero__zij">
+        <p class="intro">Binnen twee weken staat je website of app live. Gebouwd door programmeurs met minstens acht jaar ervaring in hun vak.</p>
+        <div class="hero__knoppen">
+          <a class="knop" href="#contact">Neem contact op</a>
+          <a class="knop knop--lijn" href="#projecten">Bekijk ons werk</a>
+        </div>
       </div>
     </div>
-    <section id="waarom"/>
 
+    <div class="wrap">
+      <div class="doek" :class="{ 'doek--intro': !aangeraakt }" :style="{ '--stand': stand + '%' }">
+        <img class="doek__beeld" src="@/assets/img/studio/lommerd.webp" width="1440" height="900"
+             alt="Ontwerp voor een webshop in tuinmeubelen">
+        <img class="doek__beeld doek__schets" src="@/assets/img/studio/lommerd-schets.webp" width="1440" height="900" alt="">
+        <span class="doek__greep" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.5"
+               stroke-linecap="round" stroke-linejoin="round"><path d="M9 7l-6 6 6 6M17 7l6 6-6 6"/></svg>
+        </span>
+        <input class="doek__schuif" type="range" min="0" max="100" step="1" :value="stand" @input="schuif"
+               aria-label="Schuif van schets naar af ontwerp">
+      </div>
+      <p class="hero__uitleg">Schuif van schets naar site. Dit ontwerp komt uit onze eigen studio.</p>
+    </div>
   </section>
 </template>
 
 <script>
 export default {
-  name: "Hero",
+  name: 'Hero',
   data() {
-    return {
-      // Assuming visionarypartnersphone3.0.png is in your src/assets/img/ directory
-      imageUrl: require('@/assets/img/visionarypartnersphone3.0.png'),
-    };
+    return {stand: 38, aangeraakt: false};
   },
-  computed: {
-    backgroundStyle() {
-      return {
-        backgroundImage: `url(${this.imageUrl})`,
-        backgroundSize: 'cover', // Cover the entire div
-        backgroundPosition: 'center', // Center the background image
-        height: '100vh', // Example: Set the height to be full viewport height
-        width: '100%', // Full width of the container
-      };
+  methods: {
+    schuif(event) {
+      this.aangeraakt = true;
+      this.stand = Number(event.target.value);
     },
   },
-}
+};
 </script>
 
-<style lang="scss" scoped>
-
-/* Style for the typing cursor */
-.vue-typed-js .typed-cursor {
-  opacity: 1;
-  animation: blink 0.7s infinite;
-  color: blue; /* Cursor color */
+<style scoped>
+/* Maakt --stand animeerbaar voor de ene beweging bij het laden. */
+@property --stand {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 38%;
 }
 
-@keyframes blink {
-  50% {
-    opacity: 0;
-  }
+.hero {
+  margin-top: -5rem; /* de balk ligt over de hero heen */
+  padding: clamp(8rem, 12vw, 10.5rem) 0 clamp(3rem, 6vw, 5rem);
+  background:
+      radial-gradient(75% 55% at 88% 62%, rgba(24, 199, 41, .85), rgba(24, 199, 41, 0) 100%),
+      var(--zwart);
 }
 
- .custom-button:hover .arrow {
-   transform: translateX(5px); /* Move right */
-   transition: transform 0.3s ease-in-out;
- }
+.hero__tekst {
+  display: grid;
+  gap: 2rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
 
-.arrow {
-  transition: transform 0.3s ease-in-out;
+.hero__knoppen { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+
+.doek {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: .75rem;
+  background: #000;
+}
+
+.doek--intro { animation: vegen 1.8s .3s cubic-bezier(.6, 0, .2, 1) backwards; }
+
+@keyframes vegen { from { --stand: 100%; } }
+
+.doek__beeld { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.doek__schets { clip-path: inset(0 calc(100% - var(--stand)) 0 0); }
+
+.doek__greep {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--stand);
+  width: 3px;
+  margin-left: -1.5px;
+  background: var(--lime);
+  color: #000;
+}
+.doek__greep svg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  box-sizing: content-box;
+  max-width: none;
+  padding: .85rem;
+  border-radius: 50%;
+  background: var(--lime);
+  transform: translate(-50%, -50%);
+}
+
+.doek__schuif {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.doek:focus-within { outline: 3px solid var(--wit); outline-offset: 4px; }
+
+.hero__uitleg { margin-top: 1rem; }
+
+@media (min-width: 60rem) {
+  .hero__tekst { grid-template-columns: 7fr 4fr; gap: 4rem; align-items: end; }
 }
 </style>

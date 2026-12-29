@@ -1,154 +1,88 @@
 <template>
-  <div id="projecten" class="projects-section">
-    <div class="sm:w-5/6 m-auto px-8 md:p-0">
-      <h1 class="text-4xl text-left my-6"><strong class="text-[#D6FF01]">Onze </strong>projecten</h1>
+  <section id="projecten" class="projecten">
+    <div class="wrap">
+      <h2 class="kop-l">Onze projecten</h2>
+      <ul class="lijst">
+        <li v-for="project in projecten" :key="project.url" class="project">
+          <a class="project__link" :href="project.url" target="_blank" rel="noopener">
+            <img class="project__beeld" :src="project.beeld" :alt="'Homepage van ' + project.naam" width="1280" height="800" loading="lazy">
+            <h3 class="kop-m">{{ project.naam }}</h3>
+            <p class="project__doel">{{ project.doel }}</p>
+            <span class="project__url">{{ project.adres }}<span class="verborgen"> (opent in een nieuw tabblad)</span></span>
+          </a>
+        </li>
+      </ul>
     </div>
-
-    <div class="middle-background circle3 bg-no-repeat bg-left min-h-[640px] px-8 md:p-0">
-      <div class="sm:w-5/6 m-auto">
-        <section id="projectenColor" class="pb-20 pt-10">
-          <div class=" gap-16 items-center lg:grid lg:grid-cols-12">
-            <div class="col-span-6">
-              <img class="rounded-lg shadow ml-auto w-[600px]" src="@/assets/img/carcleaningdeadmiraal.png">
-            </div>
-            <div class="col-span-6 font-light text-white sm:text-lg py-8">
-              <div class="pr-6">
-                <h2 class="mb-4 text-3xl tracking-tight font-extrabold text-white"><strong
-                    class="text-[#D6FF01]"> 01.</strong> Car Cleaing de Admiraal</h2>
-                <p><!--<strong
-                    class="text-[#D6FF01]"> zonder extra
-                  commissies op elke klantreservering.</strong>-->
-                  Voor Car Cleaning de Admiraal hebben we een volledig op maat gemaakte website gerealiseerd, zonder
-                  gebruik te maken van verouderde systemen zoals WordPress.</p><br>
-                <p> Alles is handmatig geprogrammeerd met
-                  moderne technologieën, wat zorgt voor optimale snelheid, veiligheid en prestaties. Dankzij een
-                  geavanceerde techniek laden pagina's razendsnel zonder onderbrekingen. Dit zorgt voor een soepele en
-                  directe gebruikerservaring.</p><br>
-                <p>De uitstraling van de site sluit perfect aan bij de professionele en
-                  exclusieve service die Car Cleaning de Admiraal biedt.</p><br>
-                <a href="https://www.carcleaningdeadmiraal.nl/home" class="text-[#D6FF01]" target="_blank">www.carcleaningdedmiraal.nl</a>
-              </div>
-            </div>
-          </div>
-        </section>
-      </div>
-    </div>
-
-    <div class="middle-background circle2 bg-no-repeat bg-right min-h-[640px] px-8 md:p-0">
-      <div class="sm:w-5/6 m-auto">
-        <section id="projects" class="pb-20 pt-10">
-          <div class=" gap-16 items-center lg:grid lg:grid-cols-12">
-            <div class="col-span-6 font-light sm:text-lg py-8">
-              <div class="pr-6">
-                <h2 class="mb-4 text-3xl tracking-tight font-extrabold text-white"><strong
-                    class="text-[#D6FF01]">02.</strong> Flamingo Wonen</h2>
-                <p>Voor Flamingo Wonen ontwikkelden wij een stijlvolle en functionele webshop die volledig aansluit op
-                  de identiteit van het merk. </p><br>
-                <p>De website is tot in detail afgestemd op de wensen van de klant en straalt
-                  professionaliteit uit. De combinatie van design en gebruiksgemak zorgt ervoor dat bezoekers snel en
-                  eenvoudig door het assortiment kunnen navigeren. </p><br>
-                <p>We streven ernaar om elk detail af te stemmen op de
-                  wensen van onze klanten, zodat hun online aanwezigheid echt uniek is en opvalt in de markt.</p><br>
-                <a href="https://flamingowonen.nl" class="text-[#D6FF01]" target="_blank">www.flamingowonen.nl</a>
-
-              </div>
-            </div>
-            <div class="col-span-6">
-              <img class="rounded-lg shadow" src="@/assets/img/flamingowonen.png">
-            </div>
-          </div>
-        </section>
-      </div>
-    </div>
-
-    <div class="middle-background circle3 bg-no-repeat bg-left min-h-[640px] px-8 md:p-0">
-      <div class="sm:w-5/6 m-auto">
-        <section id="projects" class="pb-20 pt-10">
-          <div class="gap-16 items-center lg:grid lg:grid-cols-12">
-            <div class="col-span-6">
-              <img class="rounded-lg shadow" src="@/assets/img/vitanovacare.png">
-            </div>
-            <div class="col-span-6 font-light sm:text-lg py-8">
-              <div class="pr-6">
-                <h2 class="mb-4 text-3xl tracking-tight font-extrabold text-white"><strong
-                    class="text-[#D6FF01]">03.</strong> Vita Nova Care</h2>
-                <p>Vita Nova Care is een organisatie die zich richt op ambulante begeleiding. Voor deze klant ontwikkelden wij een
-                  maatwerk website die hun zorgvisie helder en professioneel uitdraagt.</p><br><p> Dankzij de overzichtelijke
-                  structuur en rustige uitstraling vinden bezoekers eenvoudig de juiste informatie.
-                  De inhoud en opbouw zijn afgestemd op de behoeften van hun doelgroep, met speciale aandacht voor
-                  toegankelijkheid en vertrouwen.
-                </p>
-                <br>
-                <a href="https://vitanovacare.nl/" class="text-[#D6FF01]" target="_blank">www.vitanovacare.nl</a>
-              </div>
-            </div>
-          </div>
-        </section>
-      </div>
-    </div>
-  </div>
+  </section>
 </template>
 
 <script>
+import woonbot from '@/assets/img/projecten/woonbot.webp';
+import flexpersoneel from '@/assets/img/projecten/flexpersoneel.webp';
+import carcleaning from '@/assets/img/projecten/carcleaning.webp';
+import vitanovacare from '@/assets/img/projecten/vitanovacare.webp';
 
 export default {
-  name: "Projects",
-
-  data() {
-    return {
-      isModalOpen: false,
-      selectedProject: {},
-      projects: {
-        "project01": {
-          "image": "https://mdbcdn.b-cdn.net/img/new/standard/city/044.jpg",
-          "title": "Project 1",
-          "info": "test information 1"
-        },
-        "project02": {
-          "image": "https://mdbcdn.b-cdn.net/img/new/standard/city/044.jpg",
-          "title": "Project 2",
-          "info": "test information 2"
-        },
-        "project03": {
-          "image": "https://mdbcdn.b-cdn.net/img/new/standard/city/044.jpg",
-          "title": "Project 3",
-          "info": "test information 3"
-        },
-        "project04": {
-          "image": "https://mdbcdn.b-cdn.net/img/new/standard/city/044.jpg",
-          "title": "Project 4",
-          "info": "test information 4"
-        },
-        "project05": {
-          "image": "https://mdbcdn.b-cdn.net/img/new/standard/city/044.jpg",
-          "title": "Project 5",
-          "info": "test information 5"
-        },
-        "project06": {
-          "image": "https://mdbcdn.b-cdn.net/img/new/standard/city/044.jpg",
-          "title": "Project 6",
-          "info": "test information 6"
-        },
-        "project07": {
-          "image": "https://mdbcdn.b-cdn.net/img/new/standard/city/044.jpg",
-          "title": "Project 7",
-          "info": "test information 7"
-        },
-        "project08": {
-          "image": "https://mdbcdn.b-cdn.net/img/new/standard/city/044.jpg",
-          "title": "Project 8",
-          "info": "test information 8"
-        }
-      }
-    };
+  name: 'Projects',
+  created() {
+    this.projecten = [
+      {
+        naam: 'Woonbot',
+        doel: 'Voor wie een huurwoning zoekt. Woonbot houdt woningsites in de gaten en mailt je zodra er een woning online komt die bij je past.',
+        url: 'https://woonbot.nl/',
+        adres: 'woonbot.nl',
+        beeld: woonbot,
+      },
+      {
+        naam: 'Flexpersoneel',
+        doel: 'Zorguitzendbureau. Zorgorganisaties vragen hier personeel aan en zorgprofessionals melden zich aan voor flexwerk, uitzenden of detachering.',
+        url: 'https://flexpersoneel-bv.nl/',
+        adres: 'flexpersoneel-bv.nl',
+        beeld: flexpersoneel,
+      },
+      {
+        naam: 'Car Cleaning de Admiraal',
+        doel: 'Auto detailing in Utrecht. Klanten bekijken behandelingen, tarieven en eerder werk, en maken meteen een afspraak.',
+        url: 'https://carcleaningdeadmiraal.nl/',
+        adres: 'carcleaningdeadmiraal.nl',
+        beeld: carcleaning,
+      },
+      {
+        naam: 'Vita Nova Care',
+        doel: 'Zorgorganisatie voor ambulante begeleiding, jeugdhulp en dagbesteding. Cliënten en verwijzers vinden het aanbod en melden zich online aan.',
+        url: 'https://vitanovacare.nl/',
+        adres: 'vitanovacare.nl',
+        beeld: vitanovacare,
+      },
+    ];
   },
-}
+};
 </script>
 
 <style scoped>
-.zoom:hover img {
-  transform: scale(1.1);
+.projecten { padding-block: var(--sectie); background: var(--zwart); }
+
+.lijst { display: grid; gap: 3.5rem 2.5rem; margin-top: clamp(2.5rem, 5vw, 4rem); }
+
+.project__link { display: block; text-decoration: none; }
+.project__beeld { width: 100%; height: auto; margin-bottom: 1.5rem; border-radius: .5rem; }
+.project__doel { max-width: 34em; margin-top: .6rem; color: var(--grijs); }
+.project__url {
+  display: inline-block;
+  margin-top: .9rem;
+  color: var(--lime);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: .3em;
 }
+.project__link:hover .project__url { text-decoration-thickness: 4px; }
 
+.verborgen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
+@media (min-width: 50rem) {
+  .lijst { grid-template-columns: repeat(12, 1fr); row-gap: 6rem; }
+  .project:nth-child(4n + 1), .project:nth-child(4n) { grid-column: span 7; }
+  .project:nth-child(4n + 2), .project:nth-child(4n + 3) { grid-column: span 5; }
+}
 </style>

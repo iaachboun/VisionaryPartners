@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Kraanvogel">
+  <path d="M55 7h8v9h-8z" fill="#15302C"/>
+  <rect x="46" y="2" width="26" height="7.5" rx="3.75" fill="#C92A1E"/>
+  <path d="M46 60V31a13 13 0 0 1 26 0v4" fill="none" stroke="#15302C" stroke-width="9"/>
+  <rect x="65" y="34" width="14" height="6" rx="1.5" fill="#15302C"/>
+  <path d="M67 41.500h10L72 58z" fill="#B9632F"/>
+  <path d="M72 64c3 4.500 5 7 5 9.800a5 5 0 0 1-10 0c0-2.800 2-5.300 5-9.800z" fill="#B9632F"/>
+  <path d="M50.500 48c1.500 17-6 28-21 28.500C18 77 9 79 2 87c0-9 3-15 8-20-4 .5-6 1.500-9 3.500C6 58 17 53.500 29 52.500c7-.6 11-2 12.500-6.500z" fill="#15302C"/>
+  <path d="M37 72v22M28 74l-5 9 10 3" fill="none" stroke="#15302C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,101 +1,54 @@
 <template>
-  <section id="voordelenColor" class="pb-20">
-    <div class="grid grid-cols-1 flex items-center sm:grid-cols-2 px-8 sm:px-0">
-      <div class="flex-col">
-        <h1 class="text-4xl text-left"><strong class="text-[#D6FF01]">Voordelen </strong>van Visionary Partners: Maak
-          jouw website uniek!</h1>
-        <p class="text-xl text-left mt-8 mb-8">Bij Visionary Partners bieden we een reeks voordelen die jouw online
-          aanwezigheid naar een hoger niveau tillen. Ontdek hoe onze expertise en diensten jou kunnen helpen:</p>
-      </div>
-      <div class="flex">
-        <img src="@/assets/img/pexels-fauxels-31844181.png" class="rounded-lg shadow ml-auto w-[600px]">
-      </div>
-    </div>
+  <section id="diensten" class="voordelen">
+    <div class="wrap">
+      <h2 class="kop-l">Zo maken we jouw website uniek</h2>
 
-    <div class="mx-auto mt-3 md:mt-28">
-      <div class="grid grid-cols-1 sm:grid-cols-2">
-        <div class="text-left grid grid-cols-12 p-8 sm:p-0 mb-5 mx-auto sm:mx-0">
-          <div class="float-left text-4xl col-span-2">
-            01
-          </div>
-          <div class="col-span-10 lg:w-[425px]">
-            <h3 class="text-4xl mb-2">CMS systeem</h3>
-            <p class="font-light text-lg">Met ons gebruiksvriendelijke Content Management Systeem (CMS) kun je <strong
-                class="text-[#D6FF01]">op elk moment zelf
-              teksten aanpassen.</strong>
-              Dit betekent dat je de <strong class="text-[#D6FF01]">volledige controle </strong> hebt over de inhoud
-              van
-              je
-              website, waardoor het <strong class="text-[#D6FF01]">snel en eenvoudig</strong>
-              is om je site een nieuwe stijl te geven.</p>
-          </div>
+      <div class="cms">
+        <div>
+          <h3 class="groot">CMS-systeem</h3>
+          <p class="intro">
+            Je past zelf je teksten aan, op elk moment. Zo houd je de volledige controle
+            over wat er op je website staat.
+          </p>
+          <label for="cms-titel">Probeer het: verander de titel</label>
+          <input id="cms-titel" v-model="titel" type="text" maxlength="40" autocomplete="off">
         </div>
-        <div class="text-left grid grid-cols-12 p-8 sm:p-0 mb-5 sm:ml-10 mx-auto sm:mx-0">
-          <div class="float-left text-4xl col-span-2">
-            02
-          </div>
-          <div class="col-span-10 lg:w-[425px]">
-            <h3 class="text-4xl mb-2">Maatwerk</h3>
-            <p class="font-light text-lg">Jouw bedrijf is uniek, en jouw website moet dat ook zijn. Wij nemen maatwerk
-              serieus
-              en <strong
-                  class="text-[#D6FF01]">streven ernaar om samen met jou een uniek online product te creëren </strong>
-              dat de essentie van jouw bedrijf weerspiegelt.</p>
-          </div>
+        <div class="pagina">
+          <p class="titel">{{ titel.trim() || 'Jouw titel' }}</p>
+          <span class="balk"></span>
+          <span class="balk balk--kort"></span>
         </div>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2">
-        <div class="text-left grid grid-cols-12 p-8 sm:p-0 mb-5 mx-auto  sm:mx-0">
-          <div class="float-left text-4xl col-span-2">
-            03
-          </div>
-          <div class="col-span-10 lg:w-[425px]">
-            <h3 class="text-4xl mb-2">SEO optimalisatie</h3>
-            <p class="font-light text-lg">Onze SEO-experts zorgen ervoor dat jouw website <strong
-                class="text-[#D6FF01]">hoog in de zoekresultaten van Google verschijnt.</strong>
-              Dankzij zoekmachineoptimalisatie (SEO) vergroten we de zichtbaarheid van je website en trekken we meer
-              potentiële klanten aan.</p>
-          </div>
+
+      <div class="twee">
+        <div>
+          <h3 class="groot">Maatwerk</h3>
+          <p class="intro">
+            Jouw bedrijf is uniek, dus je website ook. We maken samen met jou een online
+            product dat past bij wie je bent.
+          </p>
         </div>
-        <div class="text-left grid grid-cols-12 p-8 sm:p-0 mb-5 sm:ml-10 mx-auto sm:mx-0">
-          <div class="float-left text-4xl col-span-2">
-            04
-          </div>
-          <div class="col-span-10 lg:w-[425px]">
-            <h3 class="text-4xl mb-2">Gezamenlijke ideeën</h3>
-            <p class="font-light text-lg">Onze ervaren teamleden begeleiden je bij het verkennen van unieke en creatieve
-              ideeën
-              voor je website of app. We luisteren naar al je eisen en wensen en combineren deze met onze professionele
-              inzichten voor een <strong class="text-[#D6FF01]">succesvol eindresultaat</strong></p>
-          </div>
+        <div>
+          <h3 class="groot">SEO-optimalisatie</h3>
+          <p class="intro">
+            Onze SEO-experts werken aan een hogere plek in Google. Zo word je beter
+            zichtbaar en bereik je meer mogelijke klanten.
+          </p>
         </div>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2">
-        <div class="text-left grid grid-cols-12 p-8 sm:p-0 mb-5 mx-auto sm:mx-0">
-          <div class="float-left text-4xl col-span-2">
-            05
-          </div>
-          <div class="col-span-10 lg:w-[425px]">
-            <h3 class="text-4xl mb-2">Website onderhoud</h3>
-            <p class="font-light text-lg">Met Visionary Partners kun je jouw <strong
-                class="text-[#D6FF01]">website onderhouden </strong>
-              in onze <strong class="text-[#D6FF01]">beveiligde cloudomgeving.</strong> Wij garanderen een uptime van
-              99,9% en zorgen ervoor dat je site altijd up-to-date is met de nieuwste versies en beveiligingspatches.
-            </p>
-          </div>
+
+      <div class="drie">
+        <div>
+          <h3 class="kop-m">Gezamenlijke ideeën</h3>
+          <p>We luisteren naar je eisen en wensen, denken mee over je website of app en vullen aan met onze ervaring.</p>
         </div>
-        <div class="text-left grid grid-cols-12 p-8 sm:p-0 mb-5 sm:ml-10 mx-auto sm:mx-0">
-          <div class="float-left text-4xl col-span-2">
-            06
-          </div>
-          <div class="col-span-10 lg:w-[425px]">
-            <h3 class="text-4xl mb-2">Punctuele oplevering</h3>
-            <p class="font-light text-lg">We beloven dat jouw website op tijd wordt opgeleverd, zoals afgesproken.
-              <strong
-                  class="text-[#D6FF01]">We regelen alles </strong>
-              van tevoren, inclusief certificaten, domeinnamen en hosting, zodat je geen tijd hoeft te verspillen aan
-              administratieve zaken.</p>
-          </div>
+        <div>
+          <h3 class="kop-m">Website-onderhoud</h3>
+          <p>Je site draait in onze beveiligde cloudomgeving, met 99,9% uptime en altijd de nieuwste versies en beveiligingsupdates.</p>
+        </div>
+        <div>
+          <h3 class="kop-m">Punctuele oplevering</h3>
+          <p>Je website is klaar op het afgesproken moment. Certificaten, domeinnaam en hosting regelen wij vooraf.</p>
         </div>
       </div>
     </div>
@@ -104,10 +57,57 @@
 
 <script>
 export default {
-  name: "Voordelen"
+  name: "Voordelen",
+  data() {
+    return { titel: "Vandaag open tot 18.00 uur" }
+  }
 }
 </script>
 
 <style scoped>
+.voordelen { background: var(--bos); padding-block: var(--sectie); }
+.kop-l { max-width: 13em; }
 
+.groot {
+  font-family: var(--kop); font-weight: 800; letter-spacing: -.035em;
+  font-size: clamp(2rem, 3.4vw, 3.1rem); line-height: 1; color: var(--lime);
+}
+.groot + .intro { margin-top: 1rem; }
+
+.cms { display: grid; gap: 2.5rem; margin-top: clamp(3rem, 6vw, 5.5rem); }
+.cms > * { min-width: 0; }
+label { display: block; margin-top: 2rem; font-weight: 600; }
+input {
+  width: 100%; max-width: 30rem; min-height: 3.5rem; margin-top: .5rem; padding: .5rem 1rem;
+  background: #000; border: 2px solid var(--grijs); border-radius: .5rem; color: #fff; font-size: 1.125rem;
+}
+input:focus-visible { border-color: var(--lime); }
+
+.pagina {
+  display: flex; flex-direction: column; justify-content: flex-end;
+  min-height: clamp(16rem, 28vw, 25rem);
+  padding: clamp(1.5rem, 3vw, 2.75rem);
+  background: var(--papier); color: #000;
+}
+.titel {
+  margin-bottom: 1.5rem;
+  font-family: var(--kop); font-weight: 800; letter-spacing: -.035em;
+  font-size: clamp(2.2rem, 4.6vw, 4.25rem); line-height: .98; overflow-wrap: anywhere;
+}
+.balk { height: .6rem; background: #c3d3b8; }
+.balk--kort { width: 62%; margin-top: .6rem; }
+
+.twee, .drie { display: grid; gap: 2.5rem; }
+.twee { margin-top: clamp(3.5rem, 7vw, 6.5rem); }
+.drie {
+  margin-top: clamp(3rem, 6vw, 5rem); padding-top: clamp(2rem, 3vw, 2.75rem);
+  border-top: 1px solid var(--lijn);
+}
+.drie p { margin-top: .6rem; max-width: 34em; color: var(--grijs); }
+
+@media (min-width: 48rem) {
+  .cms { grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+  .twee { grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 6rem); }
+  .drie { grid-template-columns: repeat(3, 1fr); gap: clamp(1.5rem, 4vw, 4rem); }
+}
 </style>

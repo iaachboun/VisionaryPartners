@@ -1,35 +1,42 @@
 <template>
-  <section class="pb-20">
-  <div
-      class="container mx-auto lg:grid grid-cols-1 flex items-center sm:grid-cols-2 bg-gradient-to-r from-[#3ACD22] to-[#D6FF01] mt-28 mb-40 sm:rounded-xl">
-    <div class="lg:w-3/4 m-10">
-      <div class="m-auto">
-        <h1 class="text-5xl sm:text-5xl  text-left text-black mt-3 font-bold !leading-relaxed"><strong>Klaar
-          voor de volgende stap?</strong></h1>
-        <p class="text-xl sm:text-2xl text-left mt-8 mb-4 text-black max-w-[530px]">Kies Visionary Partners
-          voor een website die niet alleen functioneel en aantrekkelijk is, maar ook perfect aansluit bij jouw unieke
-          visie en doelen.</p>
-      </div>
+  <section class="stap" aria-labelledby="stap-kop">
+    <div class="wrap stap__rij">
+      <h2 id="stap-kop" class="kop-xl stap__kop">Je nieuwe website begint met één bericht.</h2>
+      <a class="knop stap__knop" href="#contact">Stuur ons een bericht</a>
     </div>
-
-    <div class="hidden lg:block relative h-full">
-        <router-link to="#contact" class="absolute right-0 bottom-0 p-8 pr-20 pl-20 bg-black m-10 rounded-2xl">
-          <i class="fa-solid fa-arrow-right-long" style="font-size: 7pc; transform: rotate(45deg)"></i>
-        </router-link>
-    </div>
-  </div>
-
-  <section id="contact" class="pb-10" />
-
   </section>
 </template>
 
 <script>
 export default {
-  name: "VolgendeStap"
-}
+  name: 'VolgendeStap',
+};
 </script>
 
 <style scoped>
+.stap {
+  padding-block: var(--sectie);
+  background: var(--lime);
+  color: #000;
+}
+.stap__rij {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2.5rem;
+}
+.stap__kop { flex: 1 1 32rem; max-width: 8.5em; }
+@media (max-width: 40rem) { .stap__kop { flex-basis: 100%; } }
 
+.stap__knop {
+  min-height: 4rem;
+  padding-inline: 2.2rem;
+  border-color: #000;
+  background: #000;
+  color: var(--lime);
+  font-size: 1.15rem;
+}
+.stap__knop:hover { border-color: #000; background: transparent; color: #000; }
+.stap__knop:focus-visible { outline-color: #000; }
 </style>
