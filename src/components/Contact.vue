@@ -126,13 +126,13 @@ export default {
 .veld input:hover,
 .veld textarea:hover { border-color: var(--wit); }
 .veld input:focus-visible,
-.veld textarea:focus-visible { border-color: var(--lime); outline: 2px solid var(--lime); outline-offset: 0; }
+.veld textarea:focus-visible { border-color: var(--accent); outline: 2px solid var(--accent); outline-offset: 0; }
 .veld [readonly] { opacity: .7; }
 
 .formulier__knop { justify-self: start; min-width: 14rem; }
 .formulier__knop:disabled { border-color: var(--wit); background: var(--zwart); color: var(--wit); cursor: progress; }
 
 .melding { max-width: 34em; padding: 1rem 1.25rem; border-radius: .5rem; font-weight: 600; }
-.melding--gelukt { background: var(--lime); color: #000; }
+.melding--gelukt { background: var(--accent); color: var(--inkt); }
 .melding--mislukt { background: var(--wit); color: #a30d0d; }
 </style>

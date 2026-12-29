@@ -13,11 +13,13 @@
           <label for="cms-titel">Probeer het: verander de titel</label>
           <input id="cms-titel" v-model="titel" type="text" maxlength="40" autocomplete="off">
         </div>
-        <div class="pagina">
-          <p class="titel">{{ titel.trim() || 'Jouw titel' }}</p>
-          <span class="balk"></span>
-          <span class="balk balk--kort"></span>
-        </div>
+        <Browservenster adres="Jouw website">
+          <div class="pagina">
+            <p class="titel">{{ titel.trim() || 'Jouw titel' }}</p>
+            <span class="balk"></span>
+            <span class="balk balk--kort"></span>
+          </div>
+        </Browservenster>
       </div>
 
       <div class="twee">
@@ -56,21 +58,24 @@
 </template>
 
 <script>
+import Browservenster from '@/components/Browservenster';
+
 export default {
   name: "Voordelen",
+  components: { Browservenster },
   data() {
-    return { titel: "Vandaag open tot 18.00 uur" }
+    return { titel: "Nieuw in onze winkel" }
   }
 }
 </script>
 
 <style scoped>
-.voordelen { background: var(--bos); padding-block: var(--sectie); }
+.voordelen { background: var(--diep); padding-block: var(--sectie); }
 .kop-l { max-width: 13em; }
 
 .groot {
-  font-family: var(--kop); font-weight: 800; letter-spacing: -.035em;
-  font-size: clamp(2rem, 3.4vw, 3.1rem); line-height: 1; color: var(--lime);
+  font-family: var(--kop); font-weight: 800; letter-spacing: -.015em;
+  font-size: clamp(1.8rem, 2.9vw, 2.6rem); line-height: 1; color: var(--accent);
 }
 .groot + .intro { margin-top: 1rem; }
 
@@ -79,22 +84,22 @@ export default {
 label { display: block; margin-top: 2rem; font-weight: 600; }
 input {
   width: 100%; max-width: 30rem; min-height: 3.5rem; margin-top: .5rem; padding: .5rem 1rem;
-  background: #000; border: 2px solid var(--grijs); border-radius: .5rem; color: #fff; font-size: 1.125rem;
+  background: var(--zwart); border: 2px solid var(--grijs); border-radius: .5rem; color: #fff; font-size: 1.125rem;
 }
-input:focus-visible { border-color: var(--lime); }
+input:focus-visible { border-color: var(--accent); }
 
 .pagina {
   display: flex; flex-direction: column; justify-content: flex-end;
   min-height: clamp(16rem, 28vw, 25rem);
   padding: clamp(1.5rem, 3vw, 2.75rem);
-  background: var(--papier); color: #000;
+  background: var(--papier); color: var(--inkt);
 }
 .titel {
   margin-bottom: 1.5rem;
-  font-family: var(--kop); font-weight: 800; letter-spacing: -.035em;
-  font-size: clamp(2.2rem, 4.6vw, 4.25rem); line-height: .98; overflow-wrap: anywhere;
+  font-family: var(--kop); font-weight: 800; letter-spacing: -.015em;
+  font-size: clamp(2rem, 3.8vw, 3.5rem); line-height: .98; overflow-wrap: anywhere;
 }
-.balk { height: .6rem; background: #c3d3b8; }
+.balk { height: .6rem; background: #c5d0ea; }
 .balk--kort { width: 62%; margin-top: .6rem; }
 
 .twee, .drie { display: grid; gap: 2.5rem; }

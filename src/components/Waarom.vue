@@ -16,21 +16,7 @@
 
       <div class="vergelijk">
         <figure class="kant">
-          <div class="vlak" role="img" aria-label="Een knop die in zes lagen code zit ingepakt">
-            <div class="laag laag--1"><span>div</span>
-              <div class="laag laag--2"><span>div</span>
-                <div class="laag laag--3"><span>div</span>
-                  <div class="laag laag--4"><span>div</span>
-                    <div class="laag laag--5"><span>div</span>
-                      <div class="laag laag--6"><span>div</span>
-                        <div class="proef">Neem contact op</div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+          <pre class="code" tabindex="0" aria-label="Code van een knop met zes lagen eromheen"><code>{{ ballast }}</code></pre>
           <figcaption>
             <strong>Een knop met ballast</strong>
             Een voorbeeld: zes lagen om één knop. De browser moet ze allemaal lezen en opbouwen.
@@ -38,8 +24,9 @@
         </figure>
 
         <figure class="kant">
-          <div class="vlak vlak--kaal">
-            <a href="#contact" class="proef proef--echt">Neem contact op</a>
+          <pre class="code code--kort" tabindex="0" aria-label="Code van dezelfde knop zonder lagen"><code>{{ kaal }}</code></pre>
+          <div class="resultaat">
+            <a href="#contact" class="knop proef">Neem contact op</a>
           </div>
           <figcaption>
             <strong>Dezelfde knop, zoals wij hem bouwen</strong>
@@ -52,57 +39,63 @@
 </template>
 
 <script>
+const KNOP = '<a href="#contact">Neem contact op</a>';
+const LAGEN = ['wrapper', 'section', 'container', 'row', 'column', 'button-box'];
+
+const open = LAGEN.map((naam, i) => '  '.repeat(i) + `<div class="${naam}">`);
+const dicht = LAGEN.map((naam, i) => '  '.repeat(i) + '</div>').reverse();
+
 export default {
-  name: "Waarom"
-}
+  name: 'Waarom',
+  created() {
+    this.kaal = KNOP;
+    this.ballast = [...open, '  '.repeat(LAGEN.length) + KNOP, ...dicht].join('\n');
+  },
+};
 </script>
 
 <style scoped>
-.waarom { background: var(--papier); color: #000; padding-block: var(--sectie); }
-.waarom :focus-visible { outline-color: #000; }
+.waarom { background: var(--papier); color: var(--inkt); padding-block: var(--sectie); }
+.waarom :focus-visible { outline-color: var(--inkt); }
 
 .kop { display: grid; gap: 2rem; }
 .kop-xl { max-width: 9em; }
 .uitleg { display: grid; gap: 1rem; }
 
-.vergelijk { display: grid; gap: 3rem; margin-top: clamp(3rem, 6vw, 5.5rem); }
+.vergelijk { display: grid; gap: 3rem 2rem; margin-top: clamp(3rem, 6vw, 5rem); }
 .kant { display: flex; flex-direction: column; min-width: 0; }
-.vlak { flex: 1; display: grid; align-items: center; }
-.vlak--kaal { justify-items: start; }
 
-/* elke laag een tint zwaarder: de ballast wordt zichtbaar */
-.laag { position: relative; padding: 1.9rem clamp(.45rem, 1.3vw, 1.1rem) clamp(.45rem, 1.3vw, 1.1rem); }
-.laag > span {
-  position: absolute; top: .3rem; left: clamp(.45rem, 1.3vw, 1.1rem);
-  font-size: .875rem; line-height: 1.4;
+.code {
+  flex: 1;
+  margin: 0;
+  overflow-x: auto;
+  padding: clamp(1.1rem, 2.2vw, 2rem);
+  border-radius: .75rem;
+  background: var(--diep);
+  color: #d5def7;
+  font: 400 clamp(.75rem, 1.1vw, 1rem)/1.75 var(--code);
 }
-.laag--1 { background: #dbe8cc; }
-.laag--2 { background: #bcd4ab; }
-.laag--3 { background: #97bb88; }
-.laag--4 { background: #33683a; color: #fff; }
-.laag--5 { background: #1b4623; }
-.laag--6 { background: var(--bos); }
+.code code { font: inherit; }
+.code--kort { flex: none; border-radius: .75rem .75rem 0 0; }
 
-.proef {
-  display: flex; align-items: center; justify-content: center;
-  min-height: clamp(4.5rem, 8vw, 7rem);
-  padding: .5rem 1rem;
-  border-radius: 99rem;
-  background: var(--lime); color: #000;
-  font-family: var(--kop); font-weight: 800; letter-spacing: -.02em;
-  font-size: clamp(1.15rem, 2.2vw, 2rem); line-height: 1.1;
-  text-align: center; text-decoration: none;
+.resultaat {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 2.5rem 1rem;
+  border: 2px solid var(--diep);
+  border-top: 0;
+  border-radius: 0 0 .75rem .75rem;
+  background: #fff;
 }
-.proef--echt { padding-inline: clamp(1.75rem, 4vw, 3.5rem); transition: background-color .2s, color .2s; }
-.proef--echt:hover { background: #000; color: var(--lime); }
+.proef { min-height: 4rem; padding-inline: 2.2rem; font-size: 1.25rem; }
+.proef:hover { background: var(--inkt); border-color: var(--inkt); color: #fff; }
 
 figcaption { margin-top: 1.5rem; max-width: 30em; }
 figcaption strong { display: block; font-size: 1.2rem; line-height: 1.35; }
 
 @media (min-width: 48rem) {
-  .vergelijk { grid-template-columns: 7fr 5fr; gap: clamp(2rem, 6vw, 6rem); }
-  /* zelfde hoogte als de ingepakte knop links */
-  .vlak--kaal { align-items: end; padding-bottom: calc(6 * clamp(.45rem, 1.3vw, 1.1rem)); }
+  .vergelijk { grid-template-columns: 1fr 1fr; }
 }
 @media (min-width: 64rem) {
   .kop { grid-template-columns: 7fr 5fr; column-gap: clamp(2rem, 6vw, 6rem); align-items: end; }

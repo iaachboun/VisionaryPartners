@@ -5,10 +5,12 @@
       <ul class="lijst">
         <li v-for="project in projecten" :key="project.url" class="project">
           <a class="project__link" :href="project.url" target="_blank" rel="noopener">
-            <img class="project__beeld" :src="project.beeld" :alt="'Homepage van ' + project.naam" width="1280" height="800" loading="lazy">
+            <Browservenster class="project__venster" :adres="project.adres">
+              <img class="project__beeld" :src="project.beeld" :alt="'Homepage van ' + project.naam" width="1280" height="800" loading="lazy">
+            </Browservenster>
             <h3 class="kop-m">{{ project.naam }}</h3>
             <p class="project__doel">{{ project.doel }}</p>
-            <span class="project__url">{{ project.adres }}<span class="verborgen"> (opent in een nieuw tabblad)</span></span>
+            <span class="project__url">Bekijk {{ project.adres }}<span class="verborgen"> (opent in een nieuw tabblad)</span></span>
           </a>
         </li>
       </ul>
@@ -17,6 +19,7 @@
 </template>
 
 <script>
+import Browservenster from '@/components/Browservenster';
 import woonbot from '@/assets/img/projecten/woonbot.webp';
 import flexpersoneel from '@/assets/img/projecten/flexpersoneel.webp';
 import carcleaning from '@/assets/img/projecten/carcleaning.webp';
@@ -24,6 +27,7 @@ import vitanovacare from '@/assets/img/projecten/vitanovacare.webp';
 
 export default {
   name: 'Projects',
+  components: {Browservenster},
   created() {
     this.projecten = [
       {
@@ -65,12 +69,13 @@ export default {
 .lijst { display: grid; gap: 3.5rem 2.5rem; margin-top: clamp(2.5rem, 5vw, 4rem); }
 
 .project__link { display: block; text-decoration: none; }
-.project__beeld { width: 100%; height: auto; margin-bottom: 1.5rem; border-radius: .5rem; }
+.project__venster { margin-bottom: 1.5rem; }
+.project__beeld { width: 100%; height: auto; }
 .project__doel { max-width: 34em; margin-top: .6rem; color: var(--grijs); }
 .project__url {
   display: inline-block;
   margin-top: .9rem;
-  color: var(--lime);
+  color: var(--accent);
   font-weight: 700;
   text-decoration: underline;
   text-decoration-thickness: 2px;

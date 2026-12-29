@@ -1,8 +1,8 @@
 @font-face {
-  font-family: 'Bricolage Grotesque';
-  src: url('../assets/fonts/bricolage-grotesque-latin-standard-normal.woff2') format('woff2');
-  font-weight: 200 800;
-  font-stretch: 75% 100%;
+  font-family: 'Hubot Sans';
+  src: url('../assets/fonts/hubot-sans-latin-standard-normal.woff2') format('woff2');
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
   font-display: swap;
 }
 
@@ -13,17 +13,26 @@
   font-display: swap;
 }
 
-:root {
-  --zwart: #000;
-  --bos: #08210d;      /* donkergroen vlak */
-  --gloed: #18c729;    /* groene gloed uit de oude site */
-  --lime: #d6ff01;     /* merkkleur */
-  --papier: #f2f7e9;   /* licht vlak */
-  --wit: #fff;
-  --grijs: #b4c1b3;    /* bijtekst op zwart */
-  --lijn: rgba(255, 255, 255, .18);
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('../assets/fonts/jetbrains-mono-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 800;
+  font-display: swap;
+}
 
-  --kop: 'Bricolage Grotesque', 'Arial Narrow', sans-serif;
+:root {
+  --zwart: #060a18;     /* bijna zwart blauw, de basis */
+  --diep: #0d1530;      /* donkerblauw vlak */
+  --blauw: #2b50f0;     /* merkkleur: knoppen en grote vlakken, met witte tekst */
+  --accent: #8fadff;    /* links en nadruk op donker */
+  --papier: #eef2fb;    /* licht vlak */
+  --wit: #fff;
+  --inkt: #0a1024;      /* tekst op licht */
+  --grijs: #aeb9d4;    /* bijtekst op zwart */
+  --lijn: rgba(160, 182, 255, .24);
+
+  --kop: 'Hubot Sans', 'Arial Narrow', sans-serif;
+  --code: 'JetBrains Mono', Consolas, monospace;
   --tekst: 'Instrument Sans', 'Helvetica Neue', Arial, sans-serif;
 
   --rand: clamp(1.25rem, 5vw, 5rem);      /* zijmarge */
@@ -53,19 +62,20 @@ a { color: inherit; }
 button, input, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 
-:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 
 .wrap { width: 100%; max-width: 90rem; margin-inline: auto; padding-inline: var(--rand); }
 
 .kop-xl, .kop-l, .kop-m {
   font-family: var(--kop);
   font-weight: 800;
-  letter-spacing: -.035em;
+  letter-spacing: -.015em;
+  word-spacing: .06em;
   text-wrap: balance;
 }
-.kop-xl { font-size: clamp(3rem, 7.2vw, 7rem); line-height: .92; }
-.kop-l { font-size: clamp(2.4rem, 5vw, 4.5rem); line-height: .98; }
-.kop-m { font-size: clamp(1.5rem, 2.2vw, 2rem); line-height: 1.1; letter-spacing: -.02em; }
+.kop-xl { font-size: clamp(2.6rem, 6vw, 5.9rem); line-height: .98; }
+.kop-l { font-size: clamp(2.2rem, 4.4vw, 4rem); line-height: 1.02; }
+.kop-m { font-size: clamp(1.5rem, 2.2vw, 2rem); line-height: 1.15; letter-spacing: -.01em; }
 
 .intro { font-size: clamp(1.1rem, 1.4vw, 1.3rem); line-height: 1.5; max-width: 36em; }
 
@@ -75,19 +85,27 @@ button { cursor: pointer; }
   justify-content: center;
   min-height: 3.25rem;
   padding: .7rem 1.6rem;
-  border: 2px solid var(--lime);
-  border-radius: 99rem;
-  background: var(--lime);
-  color: #000;
+  border: 2px solid var(--blauw);
+  border-radius: .5rem;
+  background: var(--blauw);
+  color: #fff;
   font-weight: 700;
   text-decoration: none;
   transition: background-color .2s, color .2s, border-color .2s;
 }
-.knop:hover { background: #fff; border-color: #fff; }
+.knop:hover { background: #fff; border-color: #fff; color: var(--inkt); }
 .knop--lijn { background: transparent; color: var(--wit); border-color: var(--lijn); }
-.knop--lijn:hover { background: transparent; border-color: var(--lime); color: var(--lime); }
+.knop--lijn:hover { background: transparent; border-color: var(--accent); color: var(--accent); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+/* Fijn raster achter de hero en onder aan de pagina. */
+.raster {
+  background-image:
+    linear-gradient(rgba(143, 173, 255, .1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(143, 173, 255, .1) 1px, transparent 1px);
+  background-size: 4rem 4rem;
 }

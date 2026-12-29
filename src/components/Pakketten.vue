@@ -66,7 +66,7 @@ export default {
 </script>
 
 <style scoped>
-.pakketten { background: var(--papier); color: #000; padding-block: 0; }
+.pakketten { background: var(--papier); color: var(--inkt); padding-block: 0; }
 .pakketten :focus-visible { outline-color: #000; }
 .intro { margin-top: 1.5rem; }
 
@@ -77,8 +77,8 @@ export default {
   border-top: 2px solid #000;
 }
 h3 {
-  font-family: var(--kop); font-weight: 800; letter-spacing: -.035em;
-  font-size: clamp(2.1rem, 3.8vw, 3.5rem); line-height: 1;
+  font-family: var(--kop); font-weight: 800; letter-spacing: -.015em;
+  font-size: clamp(1.9rem, 3.2vw, 2.9rem); line-height: 1;
 }
 .wat p { margin-top: .8rem; max-width: 24em; font-size: 1.125rem; line-height: 1.45; }
 
@@ -86,19 +86,22 @@ h3 {
 .punten li { display: flex; gap: .6rem; line-height: 1.4; }
 .punten svg { flex: none; margin-top: .1rem; }
 
-.vraag { justify-self: start; background: #000; border-color: #000; color: #fff; }
-.vraag:hover { background: var(--lime); border-color: #000; color: #000; }
+.vraag { justify-self: start; background: var(--inkt); border-color: var(--inkt); color: #fff; }
+.vraag:hover { background: var(--blauw); border-color: var(--blauw); color: #fff; }
 
 /* hosting is geen bouwproject maar loopt door, dus een eigen vlak */
 .pakket--doorlopend {
   border-top: 0;
-  background: var(--lime);
+  background: var(--blauw);
+  color: #fff;
   padding-bottom: clamp(3.5rem, 6vw, 5.5rem);
   /* kleur loopt door tot de schermrand, ook op brede schermen */
-  box-shadow: 0 0 0 100vmax var(--lime);
+  box-shadow: 0 0 0 100vmax var(--blauw);
   clip-path: inset(0 -100vmax);
 }
-.pakket--doorlopend .vraag:hover { background: #fff; }
+.pakket--doorlopend .vraag { background: #fff; border-color: #fff; color: #000; }
+.pakket--doorlopend .vraag:hover { background: transparent; color: #fff; }
+.pakket--doorlopend :focus-visible { outline-color: #fff; }
 
 @media (min-width: 30rem) {
   .punten { grid-template: repeat(3, auto) / 1fr 1fr; grid-auto-flow: column; }

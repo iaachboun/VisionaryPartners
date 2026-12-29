@@ -1,8 +1,9 @@
 <template>
   <section id="top" class="hero">
+    <div class="hero__raster raster" aria-hidden="true"></div>
     <div class="wrap hero__tekst">
       <h1 class="kop-xl">Supersnel je website of app online</h1>
-      <div class="hero__zij">
+      <div>
         <p class="intro">Binnen twee weken staat je website of app live. Gebouwd door programmeurs met minstens acht jaar ervaring in hun vak.</p>
         <div class="hero__knoppen">
           <a class="knop" href="#contact">Neem contact op</a>
@@ -11,114 +12,264 @@
       </div>
     </div>
 
-    <div class="wrap">
-      <div class="doek" :class="{ 'doek--intro': !aangeraakt }" :style="{ '--stand': stand + '%' }">
-        <img class="doek__beeld" src="@/assets/img/studio/lommerd.webp" width="1440" height="900"
-             alt="Ontwerp voor een webshop in tuinmeubelen">
-        <img class="doek__beeld doek__schets" src="@/assets/img/studio/lommerd-schets.webp" width="1440" height="900" alt="">
-        <span class="doek__greep" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.5"
-               stroke-linecap="round" stroke-linejoin="round"><path d="M9 7l-6 6 6 6M17 7l6 6-6 6"/></svg>
-        </span>
-        <input class="doek__schuif" type="range" min="0" max="100" step="1" :value="stand" @input="schuif"
-               aria-label="Schuif van schets naar af ontwerp">
+    <div class="wrap werkplek">
+      <div class="editor">
+        <p class="editor__tab">Planning.vue</p>
+        <ol class="code" >
+          <li :class="{ wacht: regel < 1 }"><b>&lt;script setup&gt;</b></li>
+          <li :class="{ wacht: regel < 2 }"><i>const</i> titel = <label class="verborgen" for="hero-titel">Titel van de app</label><span class="tekenreeks">'<input
+              id="hero-titel" v-model="titel" class="invoer" type="text" maxlength="22" autocomplete="off" spellcheck="false">'</span></li>
+          <li class="regel--keuze" :class="{ wacht: regel < 3 }"><span><i>const</i> kleur = <span class="tekenreeks">'{{ kleur }}'</span></span>
+            <span class="stalen" role="group" aria-label="Kleur van de app">
+              <button v-for="k in kleuren" :key="k.code" class="staal" type="button" :style="{ background: k.code }"
+                      :aria-label="k.naam" :aria-pressed="kleur === k.code ? 'true' : 'false'" @click="kleur = k.code"></button>
+            </span>
+          </li>
+          <li :class="{ wacht: regel < 4 }"><i>const</i> donker = <button class="schakel" type="button" :aria-pressed="donker ? 'true' : 'false'"
+              aria-label="Donkere weergave" @click="donker = !donker">{{ donker }}</button></li>
+          <li :class="{ wacht: regel < 5 }"><i>const</i> { week, voegToe } = usePlanning()</li>
+          <li :class="{ wacht: regel < 6 }"><b>&lt;/script&gt;</b></li>
+          <li :class="{ wacht: regel < 7 }">&nbsp;</li>
+          <li :class="{ wacht: regel < 8 }"><b>&lt;template&gt;</b></li>
+          <li class="in" :class="{ wacht: regel < 9 }"><b>&lt;Kop</b> :tekst=<span class="tekenreeks">"titel"</span> <b>/&gt;</b></li>
+          <li class="in" :class="{ wacht: regel < 10 }"><b>&lt;Rooster</b> :dagen=<span class="tekenreeks">"week"</span> <b>/&gt;</b></li>
+          <li class="in" :class="{ wacht: regel < 11 }"><b>&lt;Knop</b> @click=<span class="tekenreeks">"voegToe"</span><b>&gt;</b>Nieuwe afspraak<b>&lt;/Knop&gt;</b></li>
+          <li :class="{ wacht: regel < 12 }"><b>&lt;/template&gt;</b></li>
+        </ol>
+        <p class="editor__hint">Verander de titel, de kleur of <code>donker</code> en kijk wat er gebeurt.</p>
       </div>
-      <p class="hero__uitleg">Schuif van schets naar site. Dit ontwerp komt uit onze eigen studio.</p>
+
+      <Browservenster class="voorbeeld" adres="localhost:8080">
+        <div class="app" :class="{ 'app--donker': donker }" :style="{ '--k': kleur }">
+          <div class="app__kop">
+            <p class="app__titel" :class="{ wacht: regel < 9 }">{{ titel.trim() || 'Jouw titel' }}</p>
+            <button class="app__knop" :class="{ wacht: regel < 11 }" type="button" :disabled="vol" @click="voegToe">
+              {{ vol ? 'De week is vol' : 'Nieuwe afspraak' }}
+            </button>
+          </div>
+          <div class="rooster" :class="{ wacht: regel < 10 }">
+            <span v-for="(dag, i) in dagen" :key="dag" class="rooster__dag" :style="{ gridColumn: i + 1 }">{{ dag }}</span>
+            <span v-for="i in 5" :key="'kolom' + i" class="rooster__kolom" :style="{ gridColumn: i }"></span>
+            <span v-for="a in week" :key="a.dag + '-' + a.van" class="afspraak" :class="{ 'afspraak--licht': a.licht }"
+                  :style="{ gridColumn: a.dag, gridRow: a.van + 1 + ' / span ' + a.duur }">{{ a.naam }}</span>
+          </div>
+        </div>
+      </Browservenster>
     </div>
   </section>
 </template>
 
 <script>
+import Browservenster from '@/components/Browservenster';
+
+const REGELS = 12;
+
+const VRIJ = [
+  {dag: 1, van: 5, duur: 2, naam: 'Nieuwe klant'},
+  {dag: 4, van: 1, duur: 2, naam: 'Nieuwe klant'},
+  {dag: 2, van: 1, duur: 2, naam: 'Bellen'},
+  {dag: 5, van: 5, duur: 2, naam: 'Nieuwe klant'},
+];
+
 export default {
   name: 'Hero',
+  components: {Browservenster},
   data() {
-    return {stand: 38, aangeraakt: false};
+    return {
+      regel: 0, // tot welke coderegel de pagina is opgebouwd
+      titel: 'Planning deze week',
+      kleur: '#2b50f0',
+      donker: false,
+      toegevoegd: 0,
+    };
+  },
+  computed: {
+    vol() {
+      return this.toegevoegd === VRIJ.length;
+    },
+    week() {
+      return [
+        {dag: 1, van: 1, duur: 3, naam: 'Intake'},
+        {dag: 2, van: 3, duur: 4, naam: 'Montage'},
+        {dag: 3, van: 1, duur: 2, naam: 'Overleg', licht: true},
+        {dag: 3, van: 4, duur: 3, naam: 'Levering'},
+        {dag: 4, van: 3, duur: 2, naam: 'Offerte', licht: true},
+        {dag: 5, van: 1, duur: 3, naam: 'Oplevering'},
+        ...VRIJ.slice(0, this.toegevoegd),
+      ];
+    },
+  },
+  created() {
+    this.dagen = ['ma', 'di', 'wo', 'do', 'vr'];
+    this.kleuren = [
+      {code: '#2b50f0', naam: 'Blauw'},
+      {code: '#7a3ff2', naam: 'Paars'},
+      {code: '#c93a12', naam: 'Oranje'},
+      {code: '#0a7480', naam: 'Petrol'},
+    ];
+  },
+  mounted() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      this.regel = REGELS;
+      return;
+    }
+    this.klok = setInterval(() => {
+      this.regel += 1;
+      if (this.regel === REGELS) clearInterval(this.klok);
+    }, 130);
+  },
+  beforeUnmount() {
+    clearInterval(this.klok);
   },
   methods: {
-    schuif(event) {
-      this.aangeraakt = true;
-      this.stand = Number(event.target.value);
+    voegToe() {
+      if (!this.vol) this.toegevoegd += 1;
     },
   },
 };
 </script>
 
 <style scoped>
-/* Maakt --stand animeerbaar voor de ene beweging bij het laden. */
-@property --stand {
-  syntax: '<percentage>';
-  inherits: true;
-  initial-value: 38%;
-}
-
 .hero {
-  margin-top: -5rem; /* de balk ligt over de hero heen */
-  padding: clamp(8rem, 12vw, 10.5rem) 0 clamp(3rem, 6vw, 5rem);
-  background:
-      radial-gradient(75% 55% at 88% 62%, rgba(24, 199, 41, .85), rgba(24, 199, 41, 0) 100%),
-      var(--zwart);
-}
-
-.hero__tekst {
-  display: grid;
-  gap: 2rem;
-  margin-bottom: clamp(2.5rem, 5vw, 4rem);
-}
-
-.hero__knoppen { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
-
-.doek {
   position: relative;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
+  margin-top: -5rem; /* de balk ligt over de hero heen */
+  padding: clamp(7.5rem, 10vw, 9rem) 0 clamp(4rem, 7vw, 6rem);
+  background: radial-gradient(60% 60% at 75% 70%, rgba(43, 80, 240, .55), rgba(43, 80, 240, 0) 100%), var(--zwart);
+}
+.hero > .wrap { position: relative; }
+.hero__raster { position: absolute; inset: 0; mask-image: linear-gradient(#000, transparent 85%); -webkit-mask-image: linear-gradient(#000, transparent 85%); }
+
+.hero__tekst { display: grid; gap: 1.75rem; margin-bottom: clamp(2.5rem, 4.5vw, 3.75rem); }
+.hero__knoppen { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+
+.werkplek { display: grid; gap: 1rem; }
+.werkplek > * { min-width: 0; }
+
+.editor {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--lijn);
   border-radius: .75rem;
-  background: #000;
+  background: #0a1022;
+  overflow: hidden;
 }
-
-.doek--intro { animation: vegen 1.8s .3s cubic-bezier(.6, 0, .2, 1) backwards; }
-
-@keyframes vegen { from { --stand: 100%; } }
-
-.doek__beeld { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.doek__schets { clip-path: inset(0 calc(100% - var(--stand)) 0 0); }
-
-.doek__greep {
+.editor__tab {
+  align-self: flex-start;
+  padding: .7rem 1.1rem;
+  border-bottom: 2px solid var(--accent);
+  font: 500 .8125rem/1.4 var(--code);
+}
+.code {
+  flex: 1;
+  padding: 1rem 0;
+  border-top: 1px solid var(--lijn);
+  counter-reset: r;
+  font: 400 clamp(.75rem, 1vw, .9375rem)/1.5 var(--code);
+  color: #d5def7;
+}
+.code li {
+  position: relative;
+  min-height: 2.1em;
+  padding: .3em 1rem .3em 3.4em;
+  counter-increment: r;
+}
+.code li::before {
+  content: counter(r);
   position: absolute;
-  top: 0;
-  bottom: 0;
-  left: var(--stand);
-  width: 3px;
-  margin-left: -1.5px;
-  background: var(--lime);
-  color: #000;
+  left: 0;
+  width: 2.2em;
+  color: #7583ad;
+  text-align: right;
 }
-.doek__greep svg {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  box-sizing: content-box;
-  max-width: none;
-  padding: .85rem;
-  border-radius: 50%;
-  background: var(--lime);
-  transform: translate(-50%, -50%);
-}
+.code .in { padding-left: 5.4em; }
+.code b { font-weight: 500; color: var(--accent); }
+.code i { font-style: normal; color: #d3a3ff; }
+.tekenreeks { color: #ffc48a; }
 
-.doek__schuif {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  opacity: 0;
-  cursor: ew-resize;
-  touch-action: pan-y;
+.invoer {
+  width: 20ch;
+  max-width: 55%;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px dashed #ffc48a;
+  border-radius: 0;
+  background: none;
+  color: inherit;
 }
-.doek:focus-within { outline: 3px solid var(--wit); outline-offset: 4px; }
+.regel--keuze { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1.25rem; }
+.stalen { display: flex; gap: .5rem; }
+.staal { width: 1.6rem; height: 1.6rem; padding: 0; border: 2px solid transparent; border-radius: .3rem; }
+.staal[aria-pressed='true'] { border-color: #fff; }
+.schakel {
+  padding: 0 .5em;
+  border: 1px dashed var(--accent);
+  border-radius: .25rem;
+  background: none;
+  color: var(--accent);
+}
+.editor__hint { padding: .8rem 1.1rem; border-top: 1px solid var(--lijn); font-size: .9375rem; color: var(--grijs); }
+.editor__hint code { font-family: var(--code); color: var(--accent); }
 
-.hero__uitleg { margin-top: 1rem; }
+.app {
+  --vlak: #fff;
+  --tint: #edf1fa;
+  --letter: var(--inkt);
+  padding: clamp(1rem, 2.4vw, 2rem);
+  background: var(--vlak);
+  color: var(--letter);
+  transition: background-color .25s, color .25s;
+}
+.app--donker { --vlak: #121a33; --tint: #1c2646; --letter: #fff; }
+.app__kop { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; min-height: 3rem; }
+.app__titel { font: 800 clamp(1.4rem, 2.5vw, 2.25rem)/1.1 var(--kop); letter-spacing: -.015em; overflow-wrap: anywhere; }
+.app__knop {
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  border: 0;
+  border-radius: .4rem;
+  background: var(--k);
+  color: #fff;
+  font-weight: 600;
+}
+.app__knop:disabled { background: var(--tint); color: inherit; cursor: default; }
+.app :focus-visible { outline-color: var(--k); }
+.app--donker :focus-visible { outline-color: #fff; }
+
+.rooster {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-rows: auto repeat(6, clamp(2.4rem, 3.7vw, 3.35rem));
+  gap: .3rem clamp(.3rem, .8vw, .7rem);
+  margin-top: 1.25rem;
+}
+.rooster__dag { grid-row: 1; padding-bottom: .3rem; font-weight: 600; }
+.rooster__kolom { grid-row: 2 / -1; border-radius: .4rem; background: var(--tint); }
+.afspraak {
+  overflow: hidden;
+  margin: 0 .25rem;
+  padding: .4rem .55rem;
+  border-radius: .3rem;
+  background: var(--k);
+  color: #fff;
+  font-size: clamp(.6875rem, 1vw, .9375rem);
+  font-weight: 600;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+}
+.afspraak--licht { background: var(--vlak); color: inherit; box-shadow: inset 0 0 0 2px var(--k); }
+
+/* Bij het laden bouwt de app zich op terwijl de code verschijnt. */
+.wacht { visibility: hidden; }
+
+.verborgen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Op een telefoon zijn de dagen te smal voor liggende tekst. */
+@media (max-width: 40rem) {
+  .afspraak { padding: .45rem .35rem; writing-mode: vertical-rl; font-size: .75rem; }
+}
 
 @media (min-width: 60rem) {
   .hero__tekst { grid-template-columns: 7fr 4fr; gap: 4rem; align-items: end; }
+  .werkplek { grid-template-columns: 5fr 7fr; }
 }
 </style>

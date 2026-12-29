@@ -16,8 +16,8 @@ export default {
 <style scoped>
 .stap {
   padding-block: var(--sectie);
-  background: var(--lime);
-  color: #000;
+  background: var(--blauw);
+  color: #fff;
 }
 .stap__rij {
   display: flex;
@@ -32,11 +32,11 @@ export default {
 .stap__knop {
   min-height: 4rem;
   padding-inline: 2.2rem;
-  border-color: #000;
-  background: #000;
-  color: var(--lime);
+  border-color: #fff;
+  background: #fff;
+  color: var(--inkt);
   font-size: 1.15rem;
 }
-.stap__knop:hover { border-color: #000; background: transparent; color: #000; }
-.stap__knop:focus-visible { outline-color: #000; }
+.stap__knop:hover { border-color: #fff; background: transparent; color: #fff; }
+.stap__knop:focus-visible { outline-color: #fff; }
 </style>

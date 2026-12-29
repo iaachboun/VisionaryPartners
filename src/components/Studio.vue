@@ -109,7 +109,7 @@ export default {
 </script>
 
 <style scoped>
-.studio { padding-block: var(--sectie); background: var(--lime); color: #000; }
+.studio { padding-block: var(--sectie); background: var(--blauw); color: #fff; }
 .studio__intro { margin-top: 1.25rem; }
 
 .lijst { display: grid; gap: 3rem 2.5rem; margin-top: clamp(2.5rem, 5vw, 4rem); }
@@ -122,11 +122,11 @@ export default {
   background: none;
   text-align: left;
 }
-.studio :focus-visible { outline-color: #000; }
+.studio :focus-visible { outline-color: #fff; }
 
 .ontwerp__beeld { width: 100%; height: auto; border-radius: .5rem; }
 .ontwerp__kop { display: flex; align-items: center; gap: .8rem; margin-top: 1.25rem; }
-.ontwerp__logo { width: 2.75rem; height: 2.75rem; object-fit: contain; }
+.ontwerp__logo { width: 3.25rem; height: 3.25rem; padding: .35rem; border-radius: .4rem; background: #fff; object-fit: contain; }
 .ontwerp__doel { display: block; max-width: 34em; margin-top: .6rem; }
 .ontwerp__open {
   display: inline-block;
@@ -159,7 +159,7 @@ export default {
   justify-content: space-between;
   gap: 1rem;
   padding: .6rem var(--rand);
-  background: #000;
+  background: var(--zwart);
   color: #fff;
   line-height: 1.3;
 }
@@ -168,9 +168,9 @@ export default {
   min-height: 2.75rem;
   padding: 0 1.4rem;
   border: 0;
-  border-radius: 99rem;
-  background: var(--lime);
-  color: #000;
+  border-radius: .5rem;
+  background: var(--blauw);
+  color: #fff;
   font-weight: 700;
 }
 .venster__sluit:focus-visible { outline-color: #fff; }
