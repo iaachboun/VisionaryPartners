@@ -42,7 +42,7 @@ export default {
   position: absolute;
   inset: auto 0 0;
   height: 48rem;
-  background: radial-gradient(ellipse 85% 100% at 60% 100%, rgba(43, 80, 240, .6), rgba(43, 80, 240, .3) 45%, rgba(43, 80, 240, 0) 100%);
+  background: radial-gradient(ellipse 85% 100% at 60% 100%, rgba(255, 255, 255, .1), rgba(255, 255, 255, .04) 45%, rgba(255, 255, 255, 0) 100%);
   pointer-events: none;
 }
 
@@ -66,5 +66,5 @@ export default {
 }
 .voet__links a { font-weight: 600; }
 .voet__onder a { text-decoration-color: currentColor; }
-.voet a:hover { color: var(--accent); text-decoration-color: currentColor; }
+.voet a:hover { color: var(--merk); text-decoration-color: currentColor; }
 </style>

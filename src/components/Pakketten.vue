@@ -87,20 +87,20 @@ h3 {
 .punten svg { flex: none; margin-top: .1rem; }
 
 .vraag { justify-self: start; background: var(--inkt); border-color: var(--inkt); color: #fff; }
-.vraag:hover { background: var(--blauw); border-color: var(--blauw); color: #fff; }
+.vraag:hover { background: var(--merk); border-color: var(--inkt); color: var(--inkt); }
 
 /* hosting is geen bouwproject maar loopt door, dus een eigen vlak */
 .pakket--doorlopend {
   border-top: 0;
-  background: var(--blauw);
+  background: var(--antraciet);
   color: #fff;
   padding-bottom: clamp(3.5rem, 6vw, 5.5rem);
   /* kleur loopt door tot de schermrand, ook op brede schermen */
-  box-shadow: 0 0 0 100vmax var(--blauw);
+  box-shadow: 0 0 0 100vmax var(--antraciet);
   clip-path: inset(0 -100vmax);
 }
-.pakket--doorlopend .vraag { background: #fff; border-color: #fff; color: #000; }
-.pakket--doorlopend .vraag:hover { background: transparent; color: #fff; }
+.pakket--doorlopend .vraag { background: var(--merk); border-color: var(--merk); color: var(--inkt); }
+.pakket--doorlopend .vraag:hover { background: #fff; border-color: #fff; }
 .pakket--doorlopend :focus-visible { outline-color: #fff; }
 
 @media (min-width: 30rem) {

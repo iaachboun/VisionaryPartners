@@ -109,7 +109,7 @@ export default {
 </script>
 
 <style scoped>
-.studio { padding-block: var(--sectie); background: var(--blauw); color: #fff; }
+.studio { padding-block: var(--sectie); background: var(--antraciet); color: #fff; }
 .studio__intro { margin-top: 1.25rem; }
 
 .lijst { display: grid; gap: 3rem 2.5rem; margin-top: clamp(2.5rem, 5vw, 4rem); }
@@ -169,8 +169,8 @@ export default {
   padding: 0 1.4rem;
   border: 0;
   border-radius: .5rem;
-  background: var(--blauw);
-  color: #fff;
+  background: var(--merk);
+  color: var(--inkt);
   font-weight: 700;
 }
 .venster__sluit:focus-visible { outline-color: #fff; }

@@ -40,7 +40,7 @@
       </div>
 
       <Browservenster class="voorbeeld" adres="localhost:8080">
-        <div class="app" :class="{ 'app--donker': donker }" :style="{ '--k': kleur }">
+        <div class="app" :class="{ 'app--donker': donker }" :style="{ '--k': kleur, '--kt': letter }">
           <div class="app__kop">
             <p class="app__titel" :class="{ wacht: regel < 9 }">{{ titel.trim() || 'Jouw titel' }}</p>
             <button class="app__knop" :class="{ wacht: regel < 11 }" type="button" :disabled="vol" @click="voegToe">
@@ -78,19 +78,23 @@ export default {
     return {
       regel: 0, // tot welke coderegel de pagina is opgebouwd
       titel: 'Planning deze week',
-      kleur: '#2b50f0',
-      donker: false,
+      kleur: '#d4fa11',
+      donker: true,
       toegevoegd: 0,
     };
   },
   computed: {
+    // Leesbare letterkleur op de gekozen kleur.
+    letter() {
+      return this.kleuren.find((k) => k.code === this.kleur).tekst || '#fff';
+    },
     vol() {
       return this.toegevoegd === VRIJ.length;
     },
     week() {
       return [
-        {dag: 1, van: 1, duur: 3, naam: 'Intake'},
-        {dag: 2, van: 3, duur: 4, naam: 'Montage'},
+        {dag: 1, van: 1, duur: 3, naam: 'Intake', licht: true},
+        {dag: 2, van: 3, duur: 4, naam: 'Montage', licht: true},
         {dag: 3, van: 1, duur: 2, naam: 'Overleg', licht: true},
         {dag: 3, van: 4, duur: 3, naam: 'Levering'},
         {dag: 4, van: 3, duur: 2, naam: 'Offerte', licht: true},
@@ -102,7 +106,7 @@ export default {
   created() {
     this.dagen = ['ma', 'di', 'wo', 'do', 'vr'];
     this.kleuren = [
-      {code: '#2b50f0', naam: 'Blauw'},
+      {code: '#d4fa11', naam: 'Groen', tekst: '#111'},
       {code: '#7a3ff2', naam: 'Paars'},
       {code: '#c93a12', naam: 'Oranje'},
       {code: '#0a7480', naam: 'Petrol'},
@@ -134,7 +138,7 @@ export default {
   position: relative;
   margin-top: -5rem; /* de balk ligt over de hero heen */
   padding: clamp(7.5rem, 10vw, 9rem) 0 clamp(4rem, 7vw, 6rem);
-  background: radial-gradient(60% 60% at 75% 70%, rgba(43, 80, 240, .55), rgba(43, 80, 240, 0) 100%), var(--zwart);
+  background: radial-gradient(60% 60% at 75% 70%, rgba(255, 255, 255, .09), rgba(255, 255, 255, 0) 100%), var(--zwart);
 }
 .hero > .wrap { position: relative; }
 .hero__raster { position: absolute; inset: 0; mask-image: linear-gradient(#000, transparent 85%); -webkit-mask-image: linear-gradient(#000, transparent 85%); }
@@ -150,13 +154,13 @@ export default {
   flex-direction: column;
   border: 1px solid var(--lijn);
   border-radius: .75rem;
-  background: #0a1022;
+  background: #161716;
   overflow: hidden;
 }
 .editor__tab {
   align-self: flex-start;
   padding: .7rem 1.1rem;
-  border-bottom: 2px solid var(--accent);
+  border-bottom: 2px solid var(--merk);
   font: 500 .8125rem/1.4 var(--code);
 }
 .code {
@@ -165,7 +169,7 @@ export default {
   border-top: 1px solid var(--lijn);
   counter-reset: r;
   font: 400 clamp(.75rem, 1vw, .9375rem)/1.5 var(--code);
-  color: #d5def7;
+  color: #e2e4e0;
 }
 .code li {
   position: relative;
@@ -178,11 +182,11 @@ export default {
   position: absolute;
   left: 0;
   width: 2.2em;
-  color: #7583ad;
+  color: #8b8e89;
   text-align: right;
 }
 .code .in { padding-left: 5.4em; }
-.code b { font-weight: 500; color: var(--accent); }
+.code b { font-weight: 500; color: var(--merk); }
 .code i { font-style: normal; color: #d3a3ff; }
 .tekenreeks { color: #ffc48a; }
 
@@ -202,24 +206,24 @@ export default {
 .staal[aria-pressed='true'] { border-color: #fff; }
 .schakel {
   padding: 0 .5em;
-  border: 1px dashed var(--accent);
+  border: 1px dashed var(--merk);
   border-radius: .25rem;
   background: none;
-  color: var(--accent);
+  color: var(--merk);
 }
 .editor__hint { padding: .8rem 1.1rem; border-top: 1px solid var(--lijn); font-size: .9375rem; color: var(--grijs); }
-.editor__hint code { font-family: var(--code); color: var(--accent); }
+.editor__hint code { font-family: var(--code); color: var(--merk); }
 
 .app {
   --vlak: #fff;
-  --tint: #edf1fa;
+  --tint: #eceeea;
   --letter: var(--inkt);
   padding: clamp(1rem, 2.4vw, 2rem);
   background: var(--vlak);
   color: var(--letter);
   transition: background-color .25s, color .25s;
 }
-.app--donker { --vlak: #121a33; --tint: #1c2646; --letter: #fff; }
+.app--donker { --vlak: #1b1d1b; --tint: #292c29; --letter: #fff; }
 .app__kop { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; min-height: 3rem; }
 .app__titel { font: 800 clamp(1.4rem, 2.5vw, 2.25rem)/1.1 var(--kop); letter-spacing: -.015em; overflow-wrap: anywhere; }
 .app__knop {
@@ -228,12 +232,12 @@ export default {
   border: 0;
   border-radius: .4rem;
   background: var(--k);
-  color: #fff;
+  color: var(--kt);
   font-weight: 600;
 }
 .app__knop:disabled { background: var(--tint); color: inherit; cursor: default; }
-.app :focus-visible { outline-color: var(--k); }
-.app--donker :focus-visible { outline-color: #fff; }
+.app :focus-visible { outline-color: currentColor; }
+.app__knop:focus-visible { outline-color: var(--letter); }
 
 .rooster {
   display: grid;
@@ -250,7 +254,7 @@ export default {
   padding: .4rem .55rem;
   border-radius: .3rem;
   background: var(--k);
-  color: #fff;
+  color: var(--kt);
   font-size: clamp(.6875rem, 1vw, .9375rem);
   font-weight: 600;
   line-height: 1.25;

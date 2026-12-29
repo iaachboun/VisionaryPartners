@@ -20,7 +20,7 @@
 
 <script>
 import Browservenster from '@/components/Browservenster';
-import woonbot from '@/assets/img/projecten/woonbot.webp';
+import huizenbot from '@/assets/img/projecten/huizenbot.webp';
 import flexpersoneel from '@/assets/img/projecten/flexpersoneel.webp';
 import carcleaning from '@/assets/img/projecten/carcleaning.webp';
 import vitanovacare from '@/assets/img/projecten/vitanovacare.webp';
@@ -31,11 +31,11 @@ export default {
   created() {
     this.projecten = [
       {
-        naam: 'Woonbot',
-        doel: 'Voor wie een huurwoning zoekt. Woonbot houdt woningsites in de gaten en mailt je zodra er een woning online komt die bij je past.',
-        url: 'https://woonbot.nl/',
-        adres: 'woonbot.nl',
-        beeld: woonbot,
+        naam: 'Huizenbot',
+        doel: 'Voor wie een huurwoning zoekt. Je stelt je wensen in en krijgt een seintje zodra er een woning is die past, met uitleg waarom.',
+        url: 'https://huizenbot.nl/',
+        adres: 'huizenbot.nl',
+        beeld: huizenbot,
       },
       {
         naam: 'Flexpersoneel',
@@ -75,7 +75,7 @@ export default {
 .project__url {
   display: inline-block;
   margin-top: .9rem;
-  color: var(--accent);
+  color: var(--merk);
   font-weight: 700;
   text-decoration: underline;
   text-decoration-thickness: 2px;

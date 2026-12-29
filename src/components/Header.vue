@@ -139,7 +139,7 @@ export default {
   font-weight: 800;
   letter-spacing: -.015em;
   line-height: 1;
-  color: var(--wit);
+  color: var(--merk);
   text-decoration: none;
   white-space: nowrap;
   padding-block: .6rem;
@@ -182,16 +182,16 @@ export default {
     letter-spacing: -.015em;
     line-height: 1;
   }
-  .menu__link[aria-current] { color: var(--accent); }
+  .menu__link[aria-current] { color: var(--merk); }
   .menu__link--contact {
     display: inline-block;
     margin-top: 1.25rem;
     padding: .7rem 1.6rem .85rem;
     border-radius: .5rem;
-    background: var(--blauw);
-    color: #fff;
+    background: var(--merk);
+    color: var(--inkt);
   }
-  .menu__link--contact[aria-current] { color: #fff; }
+  .menu__link--contact[aria-current] { color: var(--inkt); }
 }
 
 @media (min-width: 56rem) {
@@ -206,14 +206,14 @@ export default {
     text-underline-offset: .45em;
     transition: color .2s, text-decoration-color .2s;
   }
-  .menu__link:hover { color: var(--accent); }
-  .menu__link[aria-current] { color: var(--accent); text-decoration-color: currentColor; }
+  .menu__link:hover { color: var(--merk); }
+  .menu__link[aria-current] { color: var(--merk); text-decoration-color: currentColor; }
 
   .menu__link--contact {
     padding: .5rem 1.3rem;
     border-radius: .5rem;
-    background: var(--blauw);
-    color: #fff;
+    background: var(--merk);
+    color: var(--inkt);
     text-decoration: none;
     transition: background-color .2s;
   }

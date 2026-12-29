@@ -75,7 +75,7 @@ export default {
 
 .groot {
   font-family: var(--kop); font-weight: 800; letter-spacing: -.015em;
-  font-size: clamp(1.8rem, 2.9vw, 2.6rem); line-height: 1; color: var(--accent);
+  font-size: clamp(1.8rem, 2.9vw, 2.6rem); line-height: 1; color: var(--merk);
 }
 .groot + .intro { margin-top: 1rem; }
 
@@ -86,7 +86,7 @@ input {
   width: 100%; max-width: 30rem; min-height: 3.5rem; margin-top: .5rem; padding: .5rem 1rem;
   background: var(--zwart); border: 2px solid var(--grijs); border-radius: .5rem; color: #fff; font-size: 1.125rem;
 }
-input:focus-visible { border-color: var(--accent); }
+input:focus-visible { border-color: var(--merk); }
 
 .pagina {
   display: flex; flex-direction: column; justify-content: flex-end;
@@ -99,7 +99,7 @@ input:focus-visible { border-color: var(--accent); }
   font-family: var(--kop); font-weight: 800; letter-spacing: -.015em;
   font-size: clamp(2rem, 3.8vw, 3.5rem); line-height: .98; overflow-wrap: anywhere;
 }
-.balk { height: .6rem; background: #c5d0ea; }
+.balk { height: .6rem; background: #cfd2cd; }
 .balk--kort { width: 62%; margin-top: .6rem; }
 
 .twee, .drie { display: grid; gap: 2.5rem; }

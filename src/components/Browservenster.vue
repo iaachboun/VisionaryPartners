@@ -16,10 +16,10 @@ export default {
 </script>
 
 <style scoped>
-.browser { overflow: hidden; border: 1px solid var(--lijn); border-radius: .75rem; background: #17203f; color: #fff; }
+.browser { overflow: hidden; border: 1px solid var(--lijn); border-radius: .75rem; background: #2a2c2a; color: #fff; }
 .browser__balk { display: flex; align-items: center; gap: 1rem; padding: .55rem .9rem; }
 .browser__knoppen { display: flex; gap: .4rem; }
-.browser__knoppen i { width: .6rem; height: .6rem; border-radius: 50%; background: #4a5a8f; }
+.browser__knoppen i { width: .6rem; height: .6rem; border-radius: 50%; background: #6b6e6a; }
 .browser__adres {
   flex: 1;
   min-width: 0;

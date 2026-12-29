@@ -21,15 +21,15 @@
 }
 
 :root {
-  --zwart: #060a18;     /* bijna zwart blauw, de basis */
-  --diep: #0d1530;      /* donkerblauw vlak */
-  --blauw: #2b50f0;     /* merkkleur: knoppen en grote vlakken, met witte tekst */
-  --accent: #8fadff;    /* links en nadruk op donker */
-  --papier: #eef2fb;    /* licht vlak */
+  --zwart: #0c0c0c;
+  --diep: #111;          /* achtergrond van het logo */
+  --antraciet: #232523; /* groot kleurvlak, met witte tekst */
+  --merk: #d4fa11;      /* groen uit het logo: knoppen en accenten, nooit als groot vlak */
+  --papier: #f0f1ef;    /* licht vlak */
   --wit: #fff;
-  --inkt: #0a1024;      /* tekst op licht */
-  --grijs: #aeb9d4;    /* bijtekst op zwart */
-  --lijn: rgba(160, 182, 255, .24);
+  --inkt: #111;      /* tekst op licht */
+  --grijs: #b7bab5;    /* bijtekst op zwart */
+  --lijn: rgba(255, 255, 255, .18);
 
   --kop: 'Hubot Sans', 'Arial Narrow', sans-serif;
   --code: 'JetBrains Mono', Consolas, monospace;
@@ -62,7 +62,7 @@ a { color: inherit; }
 button, input, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--merk); outline-offset: 3px; }
 
 .wrap { width: 100%; max-width: 90rem; margin-inline: auto; padding-inline: var(--rand); }
 
@@ -85,17 +85,17 @@ button { cursor: pointer; }
   justify-content: center;
   min-height: 3.25rem;
   padding: .7rem 1.6rem;
-  border: 2px solid var(--blauw);
+  border: 2px solid var(--merk);
   border-radius: .5rem;
-  background: var(--blauw);
-  color: #fff;
+  background: var(--merk);
+  color: var(--inkt);
   font-weight: 700;
   text-decoration: none;
   transition: background-color .2s, color .2s, border-color .2s;
 }
 .knop:hover { background: #fff; border-color: #fff; color: var(--inkt); }
 .knop--lijn { background: transparent; color: var(--wit); border-color: var(--lijn); }
-.knop--lijn:hover { background: transparent; border-color: var(--accent); color: var(--accent); }
+.knop--lijn:hover { background: transparent; border-color: var(--merk); color: var(--merk); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -105,7 +105,7 @@ button { cursor: pointer; }
 /* Fijn raster achter de hero en onder aan de pagina. */
 .raster {
   background-image:
-    linear-gradient(rgba(143, 173, 255, .1) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(143, 173, 255, .1) 1px, transparent 1px);
+    linear-gradient(rgba(255, 255, 255, .055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .055) 1px, transparent 1px);
   background-size: 4rem 4rem;
 }

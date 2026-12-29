@@ -72,7 +72,7 @@ export default {
   padding: clamp(1.1rem, 2.2vw, 2rem);
   border-radius: .75rem;
   background: var(--diep);
-  color: #d5def7;
+  color: #e2e4e0;
   font: 400 clamp(.75rem, 1.1vw, 1rem)/1.75 var(--code);
 }
 .code code { font: inherit; }
