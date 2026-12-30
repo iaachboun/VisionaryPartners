@@ -7,8 +7,8 @@
       @focusout="bijFocusUit"
   >
     <div class="wrap balk__rij">
-      <a class="thuis" href="#top" @click="sluitMenu">
-        <Merk class="thuis__logo" :klein="gescrold && !menuOpen" :vast="false" label="Visionary Partners, naar boven"/>
+      <a class="thuis" :href="basis || '#top'" @click="sluitMenu">
+        <Merk class="thuis__logo" :klein="gescrold && !menuOpen" :vast="false" :label="basis ? 'Visionary Partners, naar de homepage' : 'Visionary Partners, naar boven'"/>
       </a>
 
       <button
@@ -33,7 +33,7 @@
             <a
                 class="menu__link"
                 :class="{ 'menu__link--contact': link.id === 'contact' }"
-                :href="'#' + link.id"
+                :href="(link.id === 'contact' ? '' : basis) + '#' + link.id"
                 :aria-current="actief === link.id ? 'true' : null"
                 @click="sluitMenu"
             >{{ link.tekst }}</a>
@@ -50,6 +50,10 @@ import Merk from '@/components/Merk';
 export default {
   name: 'Header',
   components: {Merk},
+  props: {
+    // Op een pagina met een eigen adres is dit '/', zodat de links naar de secties op de homepage wijzen.
+    basis: {type: String, default: ''},
+  },
   data() {
     return {
       links: [

@@ -7,7 +7,7 @@
           <span class="hero__maat" aria-hidden="true">{{ KOP }}</span>
           <span class="hero__typ" aria-hidden="true">{{ KOP.slice(0, teken) }}<i class="cursor"></i></span>
         </h1>
-        <p class="intro hero__intro">Binnen twee weken staat jouw website of app online. Ons team bestaat uit programmeurs met minstens acht jaar ervaring in hun vak.</p>
+        <p class="intro hero__intro">Binnen twee weken staat jouw website of app online. We werken voor bedrijven in Utrecht en omgeving, en ons team bestaat uit programmeurs met minstens acht jaar ervaring in hun vak.</p>
         <div class="hero__knoppen">
           <a class="knop" href="#contact">Neem contact op</a>
           <a class="knop knop--lijn" href="#projecten">Bekijk ons werk</a>
