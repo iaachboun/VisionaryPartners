@@ -1,154 +1,91 @@
 <template>
-  <div id="projecten" class="projects-section">
-    <div class="sm:w-5/6 m-auto px-8 md:p-0">
-      <h1 class="text-4xl text-left my-6"><strong class="text-[#D6FF01]">Onze </strong>projecten</h1>
+  <section id="projecten" class="projecten">
+    <p class="naam projecten__naam" aria-hidden="true">Visionary Partners</p>
+    <div class="wrap">
+      <h2 class="kop-l"><span class="groen">Onze</span> projecten</h2>
     </div>
-
-    <div class="middle-background circle3 bg-no-repeat bg-left min-h-[640px] px-8 md:p-0">
-      <div class="sm:w-5/6 m-auto">
-        <section id="projectenColor" class="pb-20 pt-10">
-          <div class=" gap-16 items-center lg:grid lg:grid-cols-12">
-            <div class="col-span-6">
-              <img class="rounded-lg shadow ml-auto w-[600px]" src="@/assets/img/carcleaningdeadmiraal.png">
-            </div>
-            <div class="col-span-6 font-light text-white sm:text-lg py-8">
-              <div class="pr-6">
-                <h2 class="mb-4 text-3xl tracking-tight font-extrabold text-white"><strong
-                    class="text-[#D6FF01]"> 01.</strong> Car Cleaing de Admiraal</h2>
-                <p><!--<strong
-                    class="text-[#D6FF01]"> zonder extra
-                  commissies op elke klantreservering.</strong>-->
-                  Voor Car Cleaning de Admiraal hebben we een volledig op maat gemaakte website gerealiseerd, zonder
-                  gebruik te maken van verouderde systemen zoals WordPress.</p><br>
-                <p> Alles is handmatig geprogrammeerd met
-                  moderne technologieën, wat zorgt voor optimale snelheid, veiligheid en prestaties. Dankzij een
-                  geavanceerde techniek laden pagina's razendsnel zonder onderbrekingen. Dit zorgt voor een soepele en
-                  directe gebruikerservaring.</p><br>
-                <p>De uitstraling van de site sluit perfect aan bij de professionele en
-                  exclusieve service die Car Cleaning de Admiraal biedt.</p><br>
-                <a href="https://www.carcleaningdeadmiraal.nl/home" class="text-[#D6FF01]" target="_blank">www.carcleaningdedmiraal.nl</a>
-              </div>
-            </div>
-          </div>
-        </section>
+    <article v-for="project in projecten" :key="project.url" class="project">
+      <span class="ring" aria-hidden="true"></span>
+      <div class="wrap project__rij">
+        <a class="project__beeld" :href="project.url" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <img :src="project.beeld" alt="" width="1280" height="800" loading="lazy">
+        </a>
+        <div>
+          <h3 class="project__titel">{{ project.naam }}</h3>
+          <p class="intro">{{ project.doel }}</p>
+          <a class="project__url" :href="project.url" target="_blank" rel="noopener">Bekijk {{ project.adres }}<span class="verborgen"> (opent in een nieuw tabblad)</span></a>
+        </div>
       </div>
-    </div>
-
-    <div class="middle-background circle2 bg-no-repeat bg-right min-h-[640px] px-8 md:p-0">
-      <div class="sm:w-5/6 m-auto">
-        <section id="projects" class="pb-20 pt-10">
-          <div class=" gap-16 items-center lg:grid lg:grid-cols-12">
-            <div class="col-span-6 font-light sm:text-lg py-8">
-              <div class="pr-6">
-                <h2 class="mb-4 text-3xl tracking-tight font-extrabold text-white"><strong
-                    class="text-[#D6FF01]">02.</strong> Flamingo Wonen</h2>
-                <p>Voor Flamingo Wonen ontwikkelden wij een stijlvolle en functionele webshop die volledig aansluit op
-                  de identiteit van het merk. </p><br>
-                <p>De website is tot in detail afgestemd op de wensen van de klant en straalt
-                  professionaliteit uit. De combinatie van design en gebruiksgemak zorgt ervoor dat bezoekers snel en
-                  eenvoudig door het assortiment kunnen navigeren. </p><br>
-                <p>We streven ernaar om elk detail af te stemmen op de
-                  wensen van onze klanten, zodat hun online aanwezigheid echt uniek is en opvalt in de markt.</p><br>
-                <a href="https://flamingowonen.nl" class="text-[#D6FF01]" target="_blank">www.flamingowonen.nl</a>
-
-              </div>
-            </div>
-            <div class="col-span-6">
-              <img class="rounded-lg shadow" src="@/assets/img/flamingowonen.png">
-            </div>
-          </div>
-        </section>
-      </div>
-    </div>
-
-    <div class="middle-background circle3 bg-no-repeat bg-left min-h-[640px] px-8 md:p-0">
-      <div class="sm:w-5/6 m-auto">
-        <section id="projects" class="pb-20 pt-10">
-          <div class="gap-16 items-center lg:grid lg:grid-cols-12">
-            <div class="col-span-6">
-              <img class="rounded-lg shadow" src="@/assets/img/vitanovacare.png">
-            </div>
-            <div class="col-span-6 font-light sm:text-lg py-8">
-              <div class="pr-6">
-                <h2 class="mb-4 text-3xl tracking-tight font-extrabold text-white"><strong
-                    class="text-[#D6FF01]">03.</strong> Vita Nova Care</h2>
-                <p>Vita Nova Care is een organisatie die zich richt op ambulante begeleiding. Voor deze klant ontwikkelden wij een
-                  maatwerk website die hun zorgvisie helder en professioneel uitdraagt.</p><br><p> Dankzij de overzichtelijke
-                  structuur en rustige uitstraling vinden bezoekers eenvoudig de juiste informatie.
-                  De inhoud en opbouw zijn afgestemd op de behoeften van hun doelgroep, met speciale aandacht voor
-                  toegankelijkheid en vertrouwen.
-                </p>
-                <br>
-                <a href="https://vitanovacare.nl/" class="text-[#D6FF01]" target="_blank">www.vitanovacare.nl</a>
-              </div>
-            </div>
-          </div>
-        </section>
-      </div>
-    </div>
-  </div>
+    </article>
+  </section>
 </template>
 
 <script>
+import huizenbot from '@/assets/img/projecten/huizenbot.webp';
+import flexpersoneel from '@/assets/img/projecten/flexpersoneel.webp';
+import carcleaning from '@/assets/img/projecten/carcleaning.webp';
+import vitanovacare from '@/assets/img/projecten/vitanovacare.webp';
 
 export default {
-  name: "Projects",
-
-  data() {
-    return {
-      isModalOpen: false,
-      selectedProject: {},
-      projects: {
-        "project01": {
-          "image": "https://mdbcdn.b-cdn.net/img/new/standard/city/044.jpg",
-          "title": "Project 1",
-          "info": "test information 1"
-        },
-        "project02": {
-          "image": "https://mdbcdn.b-cdn.net/img/new/standard/city/044.jpg",
-          "title": "Project 2",
-          "info": "test information 2"
-        },
-        "project03": {
-          "image": "https://mdbcdn.b-cdn.net/img/new/standard/city/044.jpg",
-          "title": "Project 3",
-          "info": "test information 3"
-        },
-        "project04": {
-          "image": "https://mdbcdn.b-cdn.net/img/new/standard/city/044.jpg",
-          "title": "Project 4",
-          "info": "test information 4"
-        },
-        "project05": {
-          "image": "https://mdbcdn.b-cdn.net/img/new/standard/city/044.jpg",
-          "title": "Project 5",
-          "info": "test information 5"
-        },
-        "project06": {
-          "image": "https://mdbcdn.b-cdn.net/img/new/standard/city/044.jpg",
-          "title": "Project 6",
-          "info": "test information 6"
-        },
-        "project07": {
-          "image": "https://mdbcdn.b-cdn.net/img/new/standard/city/044.jpg",
-          "title": "Project 7",
-          "info": "test information 7"
-        },
-        "project08": {
-          "image": "https://mdbcdn.b-cdn.net/img/new/standard/city/044.jpg",
-          "title": "Project 8",
-          "info": "test information 8"
-        }
-      }
-    };
+  name: 'Projects',
+  created() {
+    this.projecten = [
+      {
+        naam: 'Huizenbot',
+        doel: 'Voor wie een huurwoning zoekt. Je stelt je wensen in en krijgt een seintje zodra er een woning is die past, met uitleg waarom.',
+        url: 'https://huizenbot.nl/',
+        adres: 'huizenbot.nl',
+        beeld: huizenbot,
+      },
+      {
+        naam: 'Flexpersoneel',
+        doel: 'Zorguitzendbureau. Zorgorganisaties vragen hier personeel aan en zorgprofessionals melden zich aan voor flexwerk, uitzenden of detachering.',
+        url: 'https://flexpersoneel-bv.nl/',
+        adres: 'flexpersoneel-bv.nl',
+        beeld: flexpersoneel,
+      },
+      {
+        naam: 'Car Cleaning de Admiraal',
+        doel: 'Auto detailing in Utrecht. Klanten bekijken behandelingen, tarieven en eerder werk, en maken meteen een afspraak.',
+        url: 'https://carcleaningdeadmiraal.nl/',
+        adres: 'carcleaningdeadmiraal.nl',
+        beeld: carcleaning,
+      },
+      {
+        naam: 'Vita Nova Care',
+        doel: 'Zorgorganisatie voor ambulante begeleiding, jeugdhulp en dagbesteding. Cliënten en verwijzers vinden het aanbod en melden zich online aan.',
+        url: 'https://vitanovacare.nl/',
+        adres: 'vitanovacare.nl',
+        beeld: vitanovacare,
+      },
+    ];
   },
-}
+};
 </script>
 
 <style scoped>
-.zoom:hover img {
-  transform: scale(1.1);
+.projecten { position: relative; overflow: hidden; padding-block: var(--sectie) 2rem; background: #000; }
+.projecten__naam { top: 49%; left: 50%; transform: translateX(-50%); }
+.projecten > .wrap { position: relative; z-index: 1; }
+
+.project { position: relative; padding-block: clamp(3rem, 6vw, 5.5rem); }
+.project .ring { top: 50%; left: 0; width: min(40rem, 110vw); transform: translate(-50%, -50%); }
+.project:nth-of-type(even) .ring { left: 100%; }
+.project__rij { position: relative; z-index: 1; display: grid; gap: 2rem clamp(2.5rem, 6vw, 6rem); align-items: center; }
+.project__beeld { display: block; overflow: hidden; border-radius: 1rem; box-shadow: 0 0 0 1px rgba(255, 255, 255, .14); }
+.project__beeld img { width: 100%; height: auto; transition: transform .5s; }
+.project__beeld:hover img { transform: scale(1.03); }
+.project__titel { font: 700 clamp(1.7rem, 2.8vw, 2.5rem)/1.15 var(--kop); letter-spacing: -.02em; }
+.intro { margin-top: 1rem; }
+.project__url { display: inline-block; margin-top: 1.25rem; color: var(--groen); font-weight: 700; text-underline-offset: .3em; text-decoration-thickness: 2px; }
+.project__url:hover { color: #fff; }
+
+/* Op een telefoon blijft de cirkel achter het beeld, zodat hij niet door de tekst loopt. */
+@media (max-width: 55.99rem) { .projecten__naam { display: none; } }
+@media (max-width: 55.99rem) { .project .ring { top: calc(clamp(3rem, 6vw, 5.5rem) + 28vw); width: 68vw; } }
+@media (min-width: 56rem) {
+  .project__rij { grid-template-columns: 1.25fr 1fr; }
+  .project:nth-of-type(even) .project__rij { grid-template-columns: 1fr 1.25fr; }
+  .project:nth-of-type(even) .project__beeld { order: 2; }
 }
-
-
 </style>

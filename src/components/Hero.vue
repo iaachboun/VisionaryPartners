@@ -1,87 +1,103 @@
 <template>
-  <section class="pb-20">
-    <div class="grid grid-cols-1 flex items-center px-8 sm:px-0 sm:grid-cols-2 m-auto w-full pt-10 sm:pt-32">
-      <div class="flex-col">
-        <!--      <h2 class="text-5xl sm:text-7xl text-left leading-tight sm:leading-normal font-bold">-->
-        <!--        Super Snel Jouw Website Of App <strong class="text-[#D6FF01]">Online!</strong>-->
-        <!--      </h2>-->
-        <h1 class=" lg:-mt-40 text-6xl sm:text-7xl text-left leading-tight sm:leading-normal font-bold min-h-[350px] typed-header">
-          <VueTyped
-              :strings="['test', 'Supersnel jouw website of app online!']"
-              :typeSpeed="25"
-              :backSpeed="120"
-              :loop="true"
-              :loop-count="4"
-              :backDelay="3000"
-          >
-            <!-- The element where the typed text will appear -->
-            <span v-typed-js></span>
-          </VueTyped>
+  <section id="top" class="hero">
+    <p class="naam hero__naam" aria-hidden="true">Visionary Partners</p>
+    <div class="wrap hero__rij">
+      <div>
+        <h1 class="kop-xl hero__kop" aria-label="Supersnel jouw website of app online!">
+          <span class="hero__maat" aria-hidden="true">{{ KOP }}</span>
+          <span class="hero__typ" aria-hidden="true">{{ KOP.slice(0, teken) }}<i class="cursor"></i></span>
         </h1>
-        <p class="text-lg sm:text-xl text-left mt-8">Met ons hoog opgeleid team staat jouw website of app binnen 2 weken
-          online. Ons
-          team bestaat
-          uit programmeurs met minstens 8 jaar aan ervaring en kennis in hun vak gebied!</p>
-        <router-link to="#contact"
-                     class="custom-button w-fit bg-[#D6FF01] text-black py-3 px-5 rounded-full mt-5 font-bold flex items-center hover:bg-[#bfe308] transition duration-500 ease-in-out">
-          <span>NEEM CONTACT OP</span>
-          <i class="fa-solid fa-arrow-right text-3xl pl-8 arrow"></i>
-        </router-link>
-
+        <p class="intro hero__intro">Binnen twee weken staat jouw website of app online. Ons team bestaat uit programmeurs met minstens acht jaar ervaring in hun vak.</p>
+        <div class="hero__knoppen">
+          <a class="knop" href="#contact">Neem contact op</a>
+          <a class="knop knop--lijn" href="#projecten">Bekijk ons werk</a>
+        </div>
       </div>
-      <div class=" mt-5">
-          <img src="@/assets/img/visionarypartnersphone3.0.png" class="m-auto w-[400px] max-w-[60%]">
+
+      <div class="toestel" aria-hidden="true">
+        <span class="ring ring--groot"></span>
+        <span class="ring ring--klein"></span>
+        <div class="telefoon">
+          <img src="@/assets/merk/telefoon.webp" alt="" width="760" height="1569">
+          <div class="scherm">
+            <strong>Let's<br>Get<br>Started.</strong>
+            <span class="scherm__veld">Naam</span>
+            <span class="scherm__veld">E-mailadres</span>
+            <span class="scherm__bericht">Je bericht</span>
+            <span class="scherm__knop">Verstuur bericht</span>
+          </div>
+        </div>
       </div>
     </div>
-    <section id="waarom"/>
-
   </section>
 </template>
 
 <script>
+const KOP = 'Supersnel jouw website of app online!';
+
 export default {
-  name: "Hero",
+  name: 'Hero',
   data() {
-    return {
-      // Assuming visionarypartnersphone3.0.png is in your src/assets/img/ directory
-      imageUrl: require('@/assets/img/visionarypartnersphone3.0.png'),
-    };
+    return {teken: 0};
   },
-  computed: {
-    backgroundStyle() {
-      return {
-        backgroundImage: `url(${this.imageUrl})`,
-        backgroundSize: 'cover', // Cover the entire div
-        backgroundPosition: 'center', // Center the background image
-        height: '100vh', // Example: Set the height to be full viewport height
-        width: '100%', // Full width of the container
-      };
-    },
+  created() {
+    this.KOP = KOP;
   },
-}
+  mounted() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      this.teken = KOP.length;
+      return;
+    }
+    this.klok = setInterval(() => {
+      this.teken += 1;
+      if (this.teken === KOP.length) clearInterval(this.klok);
+    }, 38);
+  },
+  beforeUnmount() {
+    clearInterval(this.klok);
+  },
+};
 </script>
 
-<style lang="scss" scoped>
+<style scoped>
+.hero { position: relative; padding: 8.5rem 0 5rem; }
+.hero__naam { bottom: 0; left: 50%; transform: translateX(-50%); }
+.hero__rij { position: relative; z-index: 1; display: grid; gap: 4rem 3rem; align-items: center; }
 
-/* Style for the typing cursor */
-.vue-typed-js .typed-cursor {
-  opacity: 1;
-  animation: blink 0.7s infinite;
-  color: blue; /* Cursor color */
+.hero__kop { position: relative; max-width: 11em; text-wrap: wrap; }
+.hero__maat { visibility: hidden; }
+.hero__typ { position: absolute; inset: 0; }
+.cursor { display: inline-block; width: .07em; height: .95em; margin-left: .06em; background: var(--groen); vertical-align: -.12em; animation: knipper 1s steps(1) infinite; }
+@keyframes knipper { 50% { opacity: 0; } }
+
+.hero__intro { margin-top: 1.75rem; }
+.hero__knoppen { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2.25rem; }
+
+.toestel { position: relative; display: grid; place-items: center; }
+.ring--groot { width: min(41rem, 104%); }
+.ring--klein { width: min(15rem, 40%); right: -4%; bottom: -3%; border-width: 2px; opacity: .55; }
+.telefoon { position: relative; z-index: 1; width: min(18.5rem, 64vw); container-type: inline-size; }
+.telefoon img { width: 100%; height: auto; }
+
+/* Ligt precies over het scherm van de telefoon. */
+.scherm {
+  position: absolute;
+  inset: 14.95% 4.6% 1.75% 4.6%;
+  display: flex;
+  flex-direction: column;
+  padding: 13cqw 9.5cqw 0;
+  border-radius: 0 0 12.5cqw 12.5cqw;
+  background: radial-gradient(circle at 60% 100%, #18c729, #0b5c13 75%, #083d0d);
+  font-size: 4.6cqw;
+  line-height: 1.3;
 }
+.scherm strong { margin-bottom: 9cqw; font: 700 14.5cqw/1.06 var(--kop); letter-spacing: -.02em; }
+.scherm__veld { padding-bottom: 2.6cqw; margin-bottom: 7cqw; border-bottom: 1px solid #fff; }
+.scherm__bericht { height: 27cqw; padding: 3cqw; border: 1px solid #fff; border-radius: 2.5cqw; }
+.scherm__knop { align-self: flex-start; margin-top: 6cqw; padding: 3.2cqw 6cqw; border-radius: 99px; background: #fff; color: #000; font-weight: 700; }
 
-@keyframes blink {
-  50% {
-    opacity: 0;
-  }
-}
-
- .custom-button:hover .arrow {
-   transform: translateX(5px); /* Move right */
-   transition: transform 0.3s ease-in-out;
- }
-
-.arrow {
-  transition: transform 0.3s ease-in-out;
+@media (min-width: 60rem) {
+  .hero { min-height: 56rem; display: grid; align-items: center; }
+  .hero__rij { grid-template-columns: 1.12fr 1fr; }
 }
 </style>
