@@ -1,0 +1,18 @@
+# Eerst de instellingen van Huizenbot, daarna de andere sites op deze server.
+import /etc/caddy/Caddyfile
+
+www.visionarypartners.nl {
+	redir https://visionarypartners.nl{uri} permanent
+}
+
+visionarypartners.nl {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "SAMEORIGIN"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+	reverse_proxy visionarypartners:80
+}

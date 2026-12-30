@@ -1,24 +1,16 @@
 <template>
   <section id="pakketten" class="pakketten">
     <div class="wrap">
-      <h2 class="kop-l">Wat heb je nodig?</h2>
-      <p class="intro">
-        Kies wat het dichtst bij je plan ligt, van een basissite tot een uitgebreide webshop.
-        24/7 support zit overal bij.
-      </p>
-
-      <ul class="lijst">
-        <li v-for="p in pakketten" :id="p.id" :key="p.naam" class="pakket" :class="{ 'pakket--doorlopend': p.id }">
-          <div class="wat">
-            <h3>{{ p.naam }}</h3>
-            <p>{{ p.voor }}</p>
-          </div>
+      <h2 class="kop-l"><span class="groen">Onze</span> pakketten</h2>
+      <p class="intro">Kies wat het dichtst bij je plan ligt, van een basissite tot een uitgebreide webshop. 24/7 support zit overal bij.</p>
+      <ul class="kaarten">
+        <li v-for="p in pakketten" :id="p.id" :key="p.naam" class="kaart">
+          <h3 class="kop-m">{{ p.naam }}</h3>
+          <p class="kaart__voor">{{ p.voor }}</p>
           <ul class="punten">
-            <li v-for="punt in p.punten" :key="punt">
-              {{ punt }}
-            </li>
+            <li v-for="punt in p.punten" :key="punt">{{ punt }}</li>
           </ul>
-          <a href="#contact" class="knop vraag">{{ p.actie }}</a>
+          <a href="#contact" class="knop kaart__knop">{{ p.actie }}</a>
         </li>
       </ul>
     </div>
@@ -63,55 +55,15 @@ export default {
 </script>
 
 <style scoped>
-.pakketten { background: var(--papier); color: var(--inkt); padding-block: 0; }
-.pakketten :focus-visible { outline-color: #000; }
-.intro { margin-top: 1.5rem; }
-
-.lijst { margin-top: clamp(2.5rem, 5vw, 4.5rem); }
-.pakket {
-  display: grid; gap: 1.5rem;
-  padding-block: clamp(2rem, 3.5vw, 3.25rem);
-  border-top: 2px solid #000;
-}
-h3 {
-  font-family: var(--kop); font-weight: 700; letter-spacing: -.02em;
-  font-size: clamp(1.7rem, 2.7vw, 2.4rem); line-height: 1.1;
-}
-.wat p { margin-top: .8rem; max-width: 24em; font-size: 1.125rem; line-height: 1.45; }
-
-.punten { display: grid; gap: .5rem 1.5rem; align-content: start; }
-.punten li { display: flex; gap: .6rem; line-height: 1.4; }
-/* de punt uit het logo als opsommingsteken */
-.punten li::before { content: ''; flex: none; width: .7rem; height: .7rem; margin-top: .38em; border-radius: 50%; background: var(--merk); box-shadow: 0 0 0 1.5px var(--inkt); }
-.pakket--doorlopend .punten li::before { box-shadow: none; }
-
-.vraag { justify-self: start; background: var(--inkt); border-color: var(--inkt); color: #fff; }
-.vraag:hover { background: var(--merk); border-color: var(--inkt); color: var(--inkt); }
-
-/* hosting is geen bouwproject maar loopt door, dus een eigen vlak */
-.pakket--doorlopend {
-  border-top: 0;
-  background: var(--antraciet);
-  color: #fff;
-  padding-bottom: clamp(3.5rem, 6vw, 5.5rem);
-  /* kleur loopt door tot de schermrand, ook op brede schermen */
-  box-shadow: 0 0 0 100vmax var(--antraciet);
-  clip-path: inset(0 -100vmax);
-}
-.pakket--doorlopend .vraag { background: var(--merk); border-color: var(--merk); color: var(--inkt); }
-.pakket--doorlopend .vraag:hover { background: #fff; border-color: #fff; }
-.pakket--doorlopend :focus-visible { outline-color: #fff; }
-
-@media (min-width: 30rem) {
-  .punten { grid-template: repeat(3, auto) / 1fr 1fr; grid-auto-flow: column; }
-}
-@media (min-width: 48rem) {
-  .pakket { grid-template-columns: 5fr 6fr; column-gap: 2.5rem; }
-  .vraag { grid-column: 2; }
-}
-@media (min-width: 75rem) {
-  .pakket { grid-template-columns: 4.5fr 6.5fr 15rem; align-items: start; }
-  .punten { padding-top: .5rem; }
-  .vraag { grid-column: 3; justify-self: stretch; padding-inline: 1rem; }
-}
+.pakketten { position: relative; padding-block: clamp(3rem, 6vw, 5rem) var(--sectie); }
+.intro { margin-top: 1.25rem; }
+.kaarten { display: grid; gap: 1.25rem; margin-top: clamp(2.5rem, 4vw, 3.5rem); }
+.kaart { display: flex; flex-direction: column; padding: 1.75rem; border: 1px solid rgba(24, 199, 41, .35); border-radius: 1.5rem; background: #000; }
+.kaart__voor { margin-top: .6rem; color: var(--grijs); line-height: 1.45; }
+.punten { flex: 1; display: grid; gap: .8rem; align-content: start; margin: 1.5rem 0 1.75rem; padding-top: 1.5rem; border-top: 1px solid var(--lijn); }
+.punten li { display: flex; gap: .8rem; line-height: 1.4; }
+.punten li::before { content: ''; flex: none; width: .85rem; height: .85rem; margin-top: .28em; border: 2px solid var(--ring); border-radius: 50%; }
+.kaart__knop { padding-inline: 1rem; text-align: center; }
+@media (min-width: 40rem) { .kaarten { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 75rem) { .kaarten { grid-template-columns: repeat(4, 1fr); } .kaart .kop-m { min-height: 2.5em; } .kaart__voor { min-height: 3em; } }
 </style>

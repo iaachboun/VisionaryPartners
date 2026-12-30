@@ -53,10 +53,11 @@ export default {
   data() {
     return {
       links: [
-        {id: 'projecten', tekst: 'Projecten'},
         {id: 'waarom', tekst: 'Waarom wij'},
         {id: 'pakketten', tekst: 'Pakketten'},
         {id: 'diensten', tekst: 'Diensten'},
+        {id: 'projecten', tekst: 'Projecten'},
+        {id: 'studio', tekst: 'Studio'},
         {id: 'contact', tekst: 'Contact'},
       ],
       gescrold: false,
@@ -186,7 +187,7 @@ export default {
     display: inline-block;
     margin-top: 1.25rem;
     padding: .7rem 1.6rem .85rem;
-    border-radius: .5rem;
+    border-radius: 99rem;
     background: var(--merk);
     color: var(--inkt);
   }
@@ -210,7 +211,7 @@ export default {
 
   .menu__link--contact {
     padding: .5rem 1.3rem;
-    border-radius: .5rem;
+    border-radius: 99rem;
     background: var(--merk);
     color: var(--inkt);
     text-decoration: none;

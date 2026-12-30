@@ -1,25 +1,26 @@
 <template>
   <section id="projecten" class="projecten">
+    <p class="naam projecten__naam" aria-hidden="true">Visionary Partners</p>
     <div class="wrap">
-      <h2 class="kop-l">Onze projecten<span class="punt">.</span></h2>
-      <ul class="lijst">
-        <li v-for="project in projecten" :key="project.url" class="project">
-          <a class="project__link" :href="project.url" target="_blank" rel="noopener">
-            <Browservenster class="project__venster" :adres="project.adres">
-              <img class="project__beeld" :src="project.beeld" :alt="'Homepage van ' + project.naam" width="1280" height="800" loading="lazy">
-            </Browservenster>
-            <h3 class="kop-m">{{ project.naam }}</h3>
-            <p class="project__doel">{{ project.doel }}</p>
-            <span class="project__url">Bekijk {{ project.adres }}<span class="verborgen"> (opent in een nieuw tabblad)</span></span>
-          </a>
-        </li>
-      </ul>
+      <h2 class="kop-l"><span class="groen">Onze</span> projecten</h2>
     </div>
+    <article v-for="project in projecten" :key="project.url" class="project">
+      <span class="ring" aria-hidden="true"></span>
+      <div class="wrap project__rij">
+        <a class="project__beeld" :href="project.url" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <img :src="project.beeld" alt="" width="1280" height="800" loading="lazy">
+        </a>
+        <div>
+          <h3 class="project__titel">{{ project.naam }}</h3>
+          <p class="intro">{{ project.doel }}</p>
+          <a class="project__url" :href="project.url" target="_blank" rel="noopener">Bekijk {{ project.adres }}<span class="verborgen"> (opent in een nieuw tabblad)</span></a>
+        </div>
+      </div>
+    </article>
   </section>
 </template>
 
 <script>
-import Browservenster from '@/components/Browservenster';
 import huizenbot from '@/assets/img/projecten/huizenbot.webp';
 import flexpersoneel from '@/assets/img/projecten/flexpersoneel.webp';
 import carcleaning from '@/assets/img/projecten/carcleaning.webp';
@@ -27,7 +28,6 @@ import vitanovacare from '@/assets/img/projecten/vitanovacare.webp';
 
 export default {
   name: 'Projects',
-  components: {Browservenster},
   created() {
     this.projecten = [
       {
@@ -64,28 +64,28 @@ export default {
 </script>
 
 <style scoped>
-.projecten { padding-block: var(--sectie); background: var(--zwart); }
+.projecten { position: relative; overflow: hidden; padding-block: var(--sectie) 2rem; background: #000; }
+.projecten__naam { top: 49%; left: 50%; transform: translateX(-50%); }
+.projecten > .wrap { position: relative; z-index: 1; }
 
-.lijst { display: grid; gap: 3.5rem 2.5rem; margin-top: clamp(2.5rem, 5vw, 4rem); }
+.project { position: relative; padding-block: clamp(3rem, 6vw, 5.5rem); }
+.project .ring { top: 50%; left: 0; width: min(40rem, 110vw); transform: translate(-50%, -50%); }
+.project:nth-of-type(even) .ring { left: 100%; }
+.project__rij { position: relative; z-index: 1; display: grid; gap: 2rem clamp(2.5rem, 6vw, 6rem); align-items: center; }
+.project__beeld { display: block; overflow: hidden; border-radius: 1rem; box-shadow: 0 0 0 1px rgba(255, 255, 255, .14); }
+.project__beeld img { width: 100%; height: auto; transition: transform .5s; }
+.project__beeld:hover img { transform: scale(1.03); }
+.project__titel { font: 700 clamp(1.7rem, 2.8vw, 2.5rem)/1.15 var(--kop); letter-spacing: -.02em; }
+.intro { margin-top: 1rem; }
+.project__url { display: inline-block; margin-top: 1.25rem; color: var(--groen); font-weight: 700; text-underline-offset: .3em; text-decoration-thickness: 2px; }
+.project__url:hover { color: #fff; }
 
-.project__link { display: block; text-decoration: none; }
-.project__venster { margin-bottom: 1.5rem; }
-.project__beeld { width: 100%; height: auto; }
-.project__doel { max-width: 34em; margin-top: .6rem; color: var(--grijs); }
-.project__url {
-  display: inline-block;
-  margin-top: .9rem;
-  color: var(--merk);
-  font-weight: 700;
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: .3em;
-}
-.project__link:hover .project__url { text-decoration-thickness: 4px; }
-
-@media (min-width: 50rem) {
-  .lijst { grid-template-columns: repeat(12, 1fr); row-gap: 6rem; }
-  .project:nth-child(4n + 1), .project:nth-child(4n) { grid-column: span 7; }
-  .project:nth-child(4n + 2), .project:nth-child(4n + 3) { grid-column: span 5; }
+/* Op een telefoon blijft de cirkel achter het beeld, zodat hij niet door de tekst loopt. */
+@media (max-width: 55.99rem) { .projecten__naam { display: none; } }
+@media (max-width: 55.99rem) { .project .ring { top: calc(clamp(3rem, 6vw, 5.5rem) + 28vw); width: 68vw; } }
+@media (min-width: 56rem) {
+  .project__rij { grid-template-columns: 1.25fr 1fr; }
+  .project:nth-of-type(even) .project__rij { grid-template-columns: 1fr 1.25fr; }
+  .project:nth-of-type(even) .project__beeld { order: 2; }
 }
 </style>

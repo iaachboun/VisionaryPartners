@@ -24,7 +24,7 @@ export default {
 </script>
 
 <style scoped>
-.merk { overflow: visible; color: var(--merk); }
+.merk { overflow: visible; color: var(--logo); }
 .merk path, .merk g { transition: transform .35s cubic-bezier(.3, .8, .3, 1), opacity .2s; }
 .merk--klein .merk__rest { opacity: 0; transform: translateX(-900px); }
 .merk--klein .merk__rij { transform: translateY(-163px); }

@@ -1,8 +1,9 @@
 <template>
   <section id="contact" class="contact" aria-labelledby="contact-kop">
+    <p class="naam contact__naam" aria-hidden="true">Visionary Partners</p>
     <div class="wrap contact__rij">
       <div>
-        <h2 id="contact-kop" class="kop-l">Vertel ons wat je wilt maken<span class="punt">.</span></h2>
+        <h2 id="contact-kop" class="contact__kop">Let's Get Started</h2>
         <p class="intro contact__intro">Een website, webshop of app: schrijf kort wat je zoekt, dan nemen we contact met je op.</p>
       </div>
 
@@ -96,7 +97,10 @@ export default {
 </script>
 
 <style scoped>
-.contact { padding-block: var(--sectie); background: var(--zwart); }
+.contact { position: relative; padding-block: clamp(3rem, 6vw, 5rem) var(--sectie); }
+.contact__naam { bottom: 0; left: 50%; transform: translateX(-50%); color: rgba(255, 255, 255, .1); }
+.contact__rij { position: relative; z-index: 1; }
+.contact__kop { max-width: 4.2em; font: 700 clamp(3.6rem, 8.4vw, 7.6rem)/1.02 var(--kop); letter-spacing: -.03em; }
 
 .contact__rij {
   display: grid;
@@ -106,7 +110,7 @@ export default {
   .contact__rij { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
 }
 
-.contact__intro { margin-top: 1.5rem; max-width: 26em; color: var(--grijs); }
+.contact__intro { margin-top: 1.5rem; max-width: 26em; }
 
 .formulier { display: grid; gap: 1.75rem; }
 
@@ -116,9 +120,9 @@ export default {
 .veld textarea {
   width: 100%;
   padding: .85rem 1rem;
-  border: 2px solid rgba(255, 255, 255, .6);
+  border: 2px solid rgba(255, 255, 255, .75);
   border-radius: .5rem;
-  background: var(--zwart);
+  background: rgba(0, 0, 0, .55);
   color: var(--wit);
   font-size: 1.125rem;
 }
@@ -126,14 +130,15 @@ export default {
 .veld input:hover,
 .veld textarea:hover { border-color: var(--wit); }
 .veld input:focus-visible,
-.veld textarea:focus-visible { border-color: var(--merk); outline: 2px solid var(--merk); outline-offset: 0; }
+.veld textarea:focus-visible { border-color: #fff; outline: 2px solid #fff; outline-offset: 0; }
 .veld [readonly] { opacity: .7; }
 
-.formulier__knop { justify-self: start; min-width: 14rem; }
+.formulier__knop { border-color: #fff; background: #fff; justify-self: start; min-width: 14rem; }
 .formulier__knop:disabled { border-color: var(--wit); background: var(--zwart); color: var(--wit); cursor: progress; }
 
 .melding { max-width: 34em; padding: 1rem 1.25rem; border-radius: .5rem; font-weight: 600; }
-.melding--gelukt { display: flex; align-items: center; gap: 1rem; border: 2px solid var(--merk); background: var(--diep); color: var(--wit); }
+.melding--gelukt { display: flex; align-items: center; gap: 1rem; border: 2px solid var(--merk); background: #000; color: var(--wit); }
 .melding__merk { flex: none; width: auto; height: 2.5rem; }
 .melding--mislukt { background: var(--wit); color: #a30d0d; }
+.formulier__knop:hover { border-color: #000; background: #000; color: #fff; }
 </style>

@@ -1,8 +1,7 @@
 <template>
   <section id="studio" class="studio">
-    <div class="watermerk studio__watermerk" aria-hidden="true"></div>
     <div class="wrap">
-      <h2 class="kop-l">Uit onze studio<span class="punt">.</span></h2>
+      <h2 class="kop-l">Uit onze <span class="groen">studio</span></h2>
       <p class="intro studio__intro">Eigen ontwerpen, los van onze klantprojecten. Zo zie je wat we voor jouw branche kunnen maken. Open er een en klik gerust rond.</p>
 
       <ul class="lijst">
@@ -114,9 +113,8 @@ export default {
 </script>
 
 <style scoped>
-.studio { position: relative; overflow: hidden; padding-block: var(--sectie); background: var(--antraciet); color: #fff; }
+.studio { position: relative; overflow: hidden; padding-block: var(--sectie); background: #000; color: #fff; }
 .studio > .wrap { position: relative; }
-.studio__watermerk { top: -9rem; right: 4vw; width: clamp(16rem, 34vw, 36rem); color: rgba(0, 0, 0, .2); }
 .studio__intro { margin-top: 1.25rem; }
 
 .lijst { display: grid; gap: 3rem 2.5rem; margin-top: clamp(2.5rem, 5vw, 4rem); }
@@ -155,7 +153,7 @@ export default {
   border: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  background: var(--diep);
+  background: #000;
 }
 .venster__merk { flex: none; width: auto; height: 2.1rem; }
 .venster__balk p { flex: 1; }

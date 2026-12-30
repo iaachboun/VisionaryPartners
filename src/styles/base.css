@@ -20,15 +20,16 @@
 }
 
 :root {
-  --zwart: #0c0c0c;
-  --diep: #111;          /* achtergrond van het logo */
-  --antraciet: #232523; /* groot kleurvlak, met witte tekst */
-  --merk: #d4fa11;      /* groen uit het logo: knoppen en accenten, nooit als groot vlak */
-  --papier: #f0f1ef;    /* licht vlak */
+  --zwart: #000;
+  --kaart: #0a0a0a;
+  --groen: #18c729;     /* de groene gloed van de oorspronkelijke site */
+  --ring: #00dd16;      /* de groene cirkels */
+  --logo: #d4fa11;      /* alleen in het logo */
   --wit: #fff;
-  --inkt: #111;      /* tekst op licht */
-  --grijs: #b7bab5;    /* bijtekst op zwart */
-  --lijn: rgba(255, 255, 255, .18);
+  --inkt: #000;
+  --grijs: #b9beb9;
+  --lijn: rgba(255, 255, 255, .2);
+  --merk: var(--groen);
 
   --kop: 'Poppins', 'Century Gothic', Arial, sans-serif; /* de letter van het logo */
   --code: 'JetBrains Mono', Consolas, monospace;
@@ -75,18 +76,30 @@ button { cursor: pointer; }
 .kop-l { font-size: clamp(2rem, 4vw, 3.6rem); line-height: 1.1; }
 .kop-m { font-size: clamp(1.35rem, 1.9vw, 1.75rem); line-height: 1.25; letter-spacing: -.02em; }
 
-/* De punt uit het logo sluit onze koppen af. */
-.punt { color: var(--merk); }
+.groen { color: var(--groen); }
 
 .verborgen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-/* Watermerk: het beeldmerk, groot en bijna in de kleur van de achtergrond. */
-.watermerk {
+/* De naam als watermerk op de achtergrond. */
+.naam {
   position: absolute;
-  background: currentColor;
-  aspect-ratio: 850 / 1574;
-  -webkit-mask: url('../assets/merk/beeldmerk.svg') center / contain no-repeat;
-  mask: url('../assets/merk/beeldmerk.svg') center / contain no-repeat;
+  z-index: 0;
+  color: rgba(60, 235, 80, .1);
+  font: 700 10.4vw/1 var(--kop);
+  letter-spacing: -.04em;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* De lichtgevende groene cirkel. */
+.ring {
+  position: absolute;
+  z-index: 0;
+  aspect-ratio: 1;
+  border: 3px solid var(--ring);
+  border-radius: 50%;
+  box-shadow: 0 0 28px rgba(0, 221, 22, .6), inset 0 0 28px rgba(0, 221, 22, .35);
   pointer-events: none;
 }
 
@@ -99,7 +112,7 @@ button { cursor: pointer; }
   min-height: 3.25rem;
   padding: .7rem 1.6rem;
   border: 2px solid var(--merk);
-  border-radius: .5rem;
+  border-radius: 99rem;
   background: var(--merk);
   color: var(--inkt);
   font-weight: 700;

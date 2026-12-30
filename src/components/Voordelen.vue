@@ -1,7 +1,7 @@
 <template>
   <section id="diensten" class="voordelen">
     <div class="wrap">
-      <h2 class="kop-l">Zo maken we jouw website uniek<span class="punt">.</span></h2>
+      <h2 class="kop-l">Zo maken we jouw website <span class="groen">uniek</span></h2>
 
       <div class="cms">
         <div>
@@ -13,6 +13,8 @@
           <label for="cms-titel">Probeer het: verander de titel</label>
           <input id="cms-titel" v-model="titel" type="text" maxlength="40" autocomplete="off">
         </div>
+        <div class="cms__beeld">
+        <span class="ring" aria-hidden="true"></span>
         <Browservenster adres="Jouw website">
           <div class="pagina">
             <p class="titel">{{ titel.trim() || 'Jouw titel' }}</p>
@@ -20,10 +22,12 @@
             <span class="balk balk--kort"></span>
           </div>
         </Browservenster>
+        </div>
       </div>
 
       <div class="twee">
         <div>
+          <img class="twee__beeld" src="@/assets/merk/maatwerk.webp" alt="" width="1100" height="880" loading="lazy">
           <h3 class="groot">Maatwerk</h3>
           <p class="intro">
             Jouw bedrijf is uniek, dus je website ook. We maken samen met jou een online
@@ -31,6 +35,7 @@
           </p>
         </div>
         <div>
+          <img class="twee__beeld" src="@/assets/merk/zoeken.webp" alt="" width="1100" height="880" loading="lazy">
           <h3 class="groot">SEO-optimalisatie</h3>
           <p class="intro">
             Onze SEO-experts werken aan een hogere plek in Google. Zo word je beter
@@ -70,7 +75,7 @@ export default {
 </script>
 
 <style scoped>
-.voordelen { background: var(--diep); padding-block: var(--sectie); }
+.voordelen { position: relative; overflow: hidden; background: #000; padding-block: var(--sectie); }
 .kop-l { max-width: 13em; }
 
 .groot {
@@ -81,6 +86,9 @@ export default {
 
 .cms { display: grid; gap: 2.5rem; margin-top: clamp(3rem, 6vw, 5.5rem); }
 .cms > * { min-width: 0; }
+.cms__beeld { position: relative; }
+.cms__beeld .browser { position: relative; z-index: 1; }
+.cms__beeld .ring { top: 50%; left: 62%; width: 118%; transform: translateY(-50%); }
 label { display: block; margin-top: 2rem; font-weight: 600; }
 input {
   width: 100%; max-width: 30rem; min-height: 3.5rem; margin-top: .5rem; padding: .5rem 1rem;
@@ -92,17 +100,18 @@ input:focus-visible { border-color: var(--merk); }
   display: flex; flex-direction: column; justify-content: flex-end;
   min-height: clamp(16rem, 28vw, 25rem);
   padding: clamp(1.5rem, 3vw, 2.75rem);
-  background: var(--papier); color: var(--inkt);
+  background: radial-gradient(circle at 90% 110%, #18c729, #0b5c13 45%, #04140a 100%); color: #fff;
 }
 .titel {
   margin-bottom: 1.5rem;
   font-family: var(--kop); font-weight: 700; letter-spacing: -.02em;
   font-size: clamp(1.8rem, 3.2vw, 3rem); line-height: 1.1; overflow-wrap: anywhere;
 }
-.balk { height: .6rem; background: #cfd2cd; }
+.balk { height: .6rem; border-radius: 1rem; background: rgba(255, 255, 255, .45); }
 .balk--kort { width: 62%; margin-top: .6rem; }
 
 .twee, .drie { display: grid; gap: 2.5rem; }
+.twee__beeld { width: 100%; max-width: 30rem; height: auto; margin: 0 auto 1rem; }
 .twee { margin-top: clamp(3.5rem, 7vw, 6.5rem); }
 .drie {
   margin-top: clamp(3rem, 6vw, 5rem); padding-top: clamp(2rem, 3vw, 2.75rem);

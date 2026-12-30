@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- De site is één pagina. Komt er een pagina met een eigen adres bij, voeg hier dan een <url> toe. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://visionarypartners.nl/</loc>
+  </url>
+</urlset>
