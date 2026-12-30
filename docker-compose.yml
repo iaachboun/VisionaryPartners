@@ -1,15 +1,14 @@
-version: '3'
+# De website, bereikbaar voor de Caddy van Huizenbot via het gedeelde netwerk "web".
+# Er staan bewust geen poorten open: Caddy verzorgt het adres en het certificaat.
+name: visionarypartners
 
 services:
-  visionary-partners:
+  site:
     build: .
-    container_name: visionary-partners
-    restart: always
-    labels:
-      - "traefik.enable=true"
-      - "traefik.http.routers.visionary.rule=Host(`test.visionarypartners.nl`)"
-      - "traefik.http.routers.visionary.entrypoints=websecure"
-      - "traefik.http.routers.visionary.tls.certresolver=myresolver"
+    image: visionarypartners/site:latest
+    container_name: visionarypartners
+    restart: unless-stopped
+    mem_limit: 64m
     networks:
       - web
 

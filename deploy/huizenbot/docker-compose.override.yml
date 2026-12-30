@@ -1,0 +1,14 @@
+# Hoort op de server in de map deploy/ van Huizenbot, naast docker-compose.yml.
+# Docker Compose leest dit bestand vanzelf mee; aan Huizenbot zelf verandert niets.
+services:
+  web:
+    command: ["caddy", "run", "--config", "/etc/caddy/Caddyfile.server", "--adapter", "caddyfile"]
+    volumes:
+      - ./Caddyfile.server:/etc/caddy/Caddyfile.server:ro
+    networks:
+      - default
+      - web
+
+networks:
+  web:
+    external: true
