@@ -1,0 +1,55 @@
+# Controleert elke wijziging en zet master live op de server. Instellen: zie deploy/LIVE-ZETTEN.md.
+name: Controleren en live zetten
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  bouwen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run lint -- --no-fix
+      - run: npm run build
+
+  live:
+    needs: bouwen
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    concurrency:
+      group: live
+      cancel-in-progress: false
+    env:
+      VPS_HOST: ${{ secrets.VPS_HOST }}
+      VPS_USER: ${{ secrets.VPS_USER }}
+      VPS_PORT: ${{ secrets.VPS_PORT }}
+      VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+      VPS_HOST_KEY: ${{ secrets.VPS_HOST_KEY }}
+    steps:
+      - name: Server bijwerken
+        run: |
+          if [ -z "$VPS_HOST" ] || [ -z "$VPS_USER" ] || [ -z "$VPS_SSH_KEY" ] || [ -z "$VPS_HOST_KEY" ]; then
+            echo "::warning::Nog niet live gezet: de geheimen van de server ontbreken. Zie deploy/LIVE-ZETTEN.md."
+            exit 0
+          fi
+          poort=${VPS_PORT:-22}
+          if [ "$poort" = 22 ]; then naam="$VPS_HOST"; else naam="[$VPS_HOST]:$poort"; fi
+          umask 077; mkdir -p ~/.ssh
+          printf '%s\n' "$VPS_SSH_KEY" | tr -d '\r' > ~/.ssh/sleutel
+          printf '%s %s\n' "$naam" "$VPS_HOST_KEY" > ~/.ssh/known_hosts
+          # De sleutel mag op de server alleen deploy/update.sh starten, dus het commando hier staat er ter informatie.
+          ssh -i ~/.ssh/sleutel -p "$poort" -o BatchMode=yes -o StrictHostKeyChecking=yes -o IdentitiesOnly=yes \
+            -o ConnectTimeout=20 -o ServerAliveInterval=30 "$VPS_USER@$VPS_HOST" 'sh /opt/visionarypartners/deploy/update.sh'
