@@ -7,7 +7,9 @@
       @focusout="bijFocusUit"
   >
     <div class="wrap balk__rij">
-      <a class="merk" href="#top" @click="sluitMenu">Visionary Partners</a>
+      <a class="thuis" href="#top" @click="sluitMenu">
+        <Merk class="thuis__logo" :klein="gescrold && !menuOpen" :vast="false" label="Visionary Partners, naar boven"/>
+      </a>
 
       <button
           ref="knop"
@@ -43,8 +45,11 @@
 </template>
 
 <script>
+import Merk from '@/components/Merk';
+
 export default {
   name: 'Header',
+  components: {Merk},
   data() {
     return {
       links: [
@@ -131,19 +136,13 @@ export default {
   height: 100%;
 }
 
-.merk {
+.thuis {
   position: relative;
   z-index: 1;
-  font-family: var(--kop);
-  font-size: clamp(1.35rem, 2vw, 1.6rem);
-  font-weight: 800;
-  letter-spacing: -.015em;
-  line-height: 1;
-  color: var(--merk);
-  text-decoration: none;
-  white-space: nowrap;
-  padding-block: .6rem;
+  flex: none;
+  padding-block: .5rem;
 }
+.thuis__logo { width: 7.6rem; height: auto; }
 
 .menuknop {
   position: relative;
@@ -178,9 +177,9 @@ export default {
     padding-block: .7rem;
     font-family: var(--kop);
     font-size: clamp(2.4rem, 11vw, 3.5rem);
-    font-weight: 800;
-    letter-spacing: -.015em;
-    line-height: 1;
+    font-weight: 700;
+    letter-spacing: -.02em;
+    line-height: 1.1;
   }
   .menu__link[aria-current] { color: var(--merk); }
   .menu__link--contact {

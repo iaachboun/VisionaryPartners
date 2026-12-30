@@ -1,8 +1,9 @@
 <template>
   <section id="waarom" class="waarom">
+    <div class="watermerk waarom__watermerk" aria-hidden="true"></div>
     <div class="wrap">
       <div class="kop">
-        <h2 class="kop-xl">Minder code, snellere site</h2>
+        <h2 class="kop-xl">Minder code, snellere site<span class="punt punt--licht">.</span></h2>
         <div class="uitleg">
           <p class="intro">
             Onze programmeurs zijn gespecialiseerd in het sneller maken van websites.
@@ -60,6 +61,9 @@ export default {
 
 .kop { display: grid; gap: 2rem; }
 .kop-xl { max-width: 9em; }
+.waarom { position: relative; overflow: hidden; }
+.waarom > .wrap { position: relative; }
+.waarom__watermerk { top: -14rem; right: -3vw; width: clamp(18rem, 40vw, 42rem); color: rgba(255, 255, 255, .6); }
 .uitleg { display: grid; gap: 1rem; }
 
 .vergelijk { display: grid; gap: 3rem 2rem; margin-top: clamp(3rem, 6vw, 5rem); }

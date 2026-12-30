@@ -2,7 +2,7 @@
   <section id="contact" class="contact" aria-labelledby="contact-kop">
     <div class="wrap contact__rij">
       <div>
-        <h2 id="contact-kop" class="kop-l">Vertel ons wat je wilt maken.</h2>
+        <h2 id="contact-kop" class="kop-l">Vertel ons wat je wilt maken<span class="punt">.</span></h2>
         <p class="intro contact__intro">Een website, webshop of app: schrijf kort wat je zoekt, dan nemen we contact met je op.</p>
       </div>
 
@@ -30,7 +30,7 @@
         <!-- Beide vakken staan altijd in de pagina, zodat een schermlezer de wijziging voorleest. -->
         <div>
           <div role="status">
-            <p v-if="status === 'gelukt'" class="melding melding--gelukt">Je bericht is verzonden.</p>
+            <p v-if="status === 'gelukt'" class="melding melding--gelukt"><Merk klein class="melding__merk"/>Je bericht is verzonden.</p>
           </div>
           <div role="alert">
             <p v-if="status === 'mislukt'" class="melding melding--mislukt">
@@ -45,9 +45,11 @@
 
 <script>
 import emailjs from 'emailjs-com';
+import Merk from '@/components/Merk';
 
 export default {
   name: 'Contact',
+  components: {Merk},
   data() {
     return {
       from_name: '',
@@ -97,8 +99,6 @@ export default {
 .contact { padding-block: var(--sectie); background: var(--zwart); }
 
 .contact__rij {
-  position: relative;
-  z-index: 1; /* boven de gloed die vanuit de footer omhoog komt */
   display: grid;
   gap: 3rem clamp(3rem, 8vw, 8rem);
 }
@@ -133,6 +133,7 @@ export default {
 .formulier__knop:disabled { border-color: var(--wit); background: var(--zwart); color: var(--wit); cursor: progress; }
 
 .melding { max-width: 34em; padding: 1rem 1.25rem; border-radius: .5rem; font-weight: 600; }
-.melding--gelukt { background: var(--merk); color: var(--inkt); }
+.melding--gelukt { display: flex; align-items: center; gap: 1rem; border: 2px solid var(--merk); background: var(--diep); color: var(--wit); }
+.melding__merk { flex: none; width: auto; height: 2.5rem; }
 .melding--mislukt { background: var(--wit); color: #a30d0d; }
 </style>

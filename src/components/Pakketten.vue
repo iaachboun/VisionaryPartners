@@ -15,9 +15,6 @@
           </div>
           <ul class="punten">
             <li v-for="punt in p.punten" :key="punt">
-              <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
-                <path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.5"/>
-              </svg>
               {{ punt }}
             </li>
           </ul>
@@ -77,14 +74,16 @@ export default {
   border-top: 2px solid #000;
 }
 h3 {
-  font-family: var(--kop); font-weight: 800; letter-spacing: -.015em;
-  font-size: clamp(1.9rem, 3.2vw, 2.9rem); line-height: 1;
+  font-family: var(--kop); font-weight: 700; letter-spacing: -.02em;
+  font-size: clamp(1.7rem, 2.7vw, 2.4rem); line-height: 1.1;
 }
 .wat p { margin-top: .8rem; max-width: 24em; font-size: 1.125rem; line-height: 1.45; }
 
 .punten { display: grid; gap: .5rem 1.5rem; align-content: start; }
 .punten li { display: flex; gap: .6rem; line-height: 1.4; }
-.punten svg { flex: none; margin-top: .1rem; }
+/* de punt uit het logo als opsommingsteken */
+.punten li::before { content: ''; flex: none; width: .7rem; height: .7rem; margin-top: .38em; border-radius: 50%; background: var(--merk); box-shadow: 0 0 0 1.5px var(--inkt); }
+.pakket--doorlopend .punten li::before { box-shadow: none; }
 
 .vraag { justify-self: start; background: var(--inkt); border-color: var(--inkt); color: #fff; }
 .vraag:hover { background: var(--merk); border-color: var(--inkt); color: var(--inkt); }

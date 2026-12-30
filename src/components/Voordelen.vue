@@ -1,7 +1,7 @@
 <template>
   <section id="diensten" class="voordelen">
     <div class="wrap">
-      <h2 class="kop-l">Zo maken we jouw website uniek</h2>
+      <h2 class="kop-l">Zo maken we jouw website uniek<span class="punt">.</span></h2>
 
       <div class="cms">
         <div>
@@ -74,8 +74,8 @@ export default {
 .kop-l { max-width: 13em; }
 
 .groot {
-  font-family: var(--kop); font-weight: 800; letter-spacing: -.015em;
-  font-size: clamp(1.8rem, 2.9vw, 2.6rem); line-height: 1; color: var(--merk);
+  font-family: var(--kop); font-weight: 700; letter-spacing: -.02em;
+  font-size: clamp(1.6rem, 2.5vw, 2.2rem); line-height: 1.15;
 }
 .groot + .intro { margin-top: 1rem; }
 
@@ -96,8 +96,8 @@ input:focus-visible { border-color: var(--merk); }
 }
 .titel {
   margin-bottom: 1.5rem;
-  font-family: var(--kop); font-weight: 800; letter-spacing: -.015em;
-  font-size: clamp(2rem, 3.8vw, 3.5rem); line-height: .98; overflow-wrap: anywhere;
+  font-family: var(--kop); font-weight: 700; letter-spacing: -.02em;
+  font-size: clamp(1.8rem, 3.2vw, 3rem); line-height: 1.1; overflow-wrap: anywhere;
 }
 .balk { height: .6rem; background: #cfd2cd; }
 .balk--kort { width: 62%; margin-top: .6rem; }

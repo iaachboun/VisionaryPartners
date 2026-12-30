@@ -1,7 +1,8 @@
 <template>
   <section id="studio" class="studio">
+    <div class="watermerk studio__watermerk" aria-hidden="true"></div>
     <div class="wrap">
-      <h2 class="kop-l">Uit onze studio</h2>
+      <h2 class="kop-l">Uit onze studio<span class="punt">.</span></h2>
       <p class="intro studio__intro">Eigen ontwerpen, los van onze klantprojecten. Zo zie je wat we voor jouw branche kunnen maken. Open er een en klik gerust rond.</p>
 
       <ul class="lijst">
@@ -22,11 +23,13 @@
     <dialog ref="venster" class="venster" aria-labelledby="venster-titel" @close="gesloten">
       <template v-if="gekozen">
         <div class="venster__balk">
-          <p id="venster-titel"><strong>{{ gekozen.naam }}</strong>, ontwerp uit onze studio</p>
+          <Merk klein class="venster__merk"/>
+          <p id="venster-titel"><strong>{{ gekozen.naam }}</strong>, ontwerp van Visionary Partners</p>
           <button class="venster__sluit" type="button" @click="$refs.venster.close()">Sluiten</button>
         </div>
         <div :key="gekozen.naam" class="venster__site">
-          <component :is="gekozen.site"/>
+          <Merk klein class="venster__laden"/>
+          <component :is="gekozen.site" class="venster__ontwerp"/>
         </div>
       </template>
     </dialog>
@@ -35,6 +38,7 @@
 
 <script>
 import {defineAsyncComponent, markRaw} from 'vue';
+import Merk from '@/components/Merk';
 import lokroep from '@/assets/img/studio/lokroep.webp';
 import kraanvogel from '@/assets/img/studio/kraanvogel.webp';
 import lommerd from '@/assets/img/studio/lommerd.webp';
@@ -51,6 +55,7 @@ const site = (laad) => markRaw(defineAsyncComponent(laad));
 
 export default {
   name: 'Studio',
+  components: {Merk},
   data() {
     return {gekozen: null};
   },
@@ -58,7 +63,7 @@ export default {
     this.ontwerpen = [
       {
         naam: 'De Lokroep',
-        doel: 'Kapsalon in Utrecht. Bezoekers vergelijken behandelingen en zien meteen hoelang hun afspraak duurt.',
+        doel: 'Kapsalon in Utrecht. Je kiest behandeling, dag en tijd en ziet meteen hoelang het duurt en wat het kost.',
         beeld: lokroep,
         logo: lokroepLogo,
         site: site(() => import('@/studio/Lokroep.vue')),
@@ -72,7 +77,7 @@ export default {
       },
       {
         naam: 'Lommerd',
-        doel: 'Webshop en showroom voor houten tuinmeubelen. Klanten kiezen hout en kussens en zien hoe het hout vergrijst.',
+        doel: 'Webshop en showroom voor houten tuinmeubelen. Klanten stellen hun loungestoel samen in hout en stof en plannen een bezoek.',
         beeld: lommerd,
         logo: lommerdLogo,
         site: site(() => import('@/studio/Lommerd.vue')),
@@ -86,7 +91,7 @@ export default {
       },
       {
         naam: 'Trapgevel',
-        doel: 'Fietsenmaker in Haarlem. Je wijst aan wat er stuk is en ziet de vaste prijs van de reparatie.',
+        doel: 'Fietsenmaker in Haarlem. Je wijst op de fiets aan wat er stuk is en ziet de vaste prijs van de reparatie.',
         beeld: trapgevel,
         logo: trapgevelLogo,
         site: site(() => import('@/studio/Trapgevel.vue')),
@@ -109,7 +114,9 @@ export default {
 </script>
 
 <style scoped>
-.studio { padding-block: var(--sectie); background: var(--antraciet); color: #fff; }
+.studio { position: relative; overflow: hidden; padding-block: var(--sectie); background: var(--antraciet); color: #fff; }
+.studio > .wrap { position: relative; }
+.studio__watermerk { top: -9rem; right: 4vw; width: clamp(16rem, 34vw, 36rem); color: rgba(0, 0, 0, .2); }
 .studio__intro { margin-top: 1.25rem; }
 
 .lijst { display: grid; gap: 3rem 2.5rem; margin-top: clamp(2.5rem, 5vw, 4rem); }
@@ -148,8 +155,13 @@ export default {
   border: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  background: #fff;
+  background: var(--diep);
 }
+.venster__merk { flex: none; width: auto; height: 2.1rem; }
+.venster__balk p { flex: 1; }
+/* Terwijl een ontwerp laadt, staat ons beeldmerk in beeld. */
+.venster__laden { position: absolute; top: 34vh; left: 50%; width: auto; height: 6rem; transform: translateX(-50%); }
+.venster__ontwerp { position: relative; }
 .venster__balk {
   position: sticky;
   top: 0;

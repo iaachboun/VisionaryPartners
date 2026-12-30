@@ -11,12 +11,17 @@
         <a href="/Algemene-voorwaarden-2024.pdf" download="visionarypartners-algemene-voorwaarden">Algemene voorwaarden (pdf)</a>
       </div>
     </div>
+    <!-- Het logo over de volle breedte, tegelijk de weg terug naar boven. -->
+    <a class="voet__logo" href="#top" aria-label="Visionary Partners, terug naar boven"><Merk/></a>
   </footer>
 </template>
 
 <script>
+import Merk from '@/components/Merk';
+
 export default {
   name: 'Footer',
+  components: {Merk},
   data() {
     return {
       jaar: new Date().getFullYear(),
@@ -33,27 +38,14 @@ export default {
 </script>
 
 <style scoped>
-.voet { position: relative; background: var(--zwart); }
-
-/* De gloed steekt boven de footer uit en loopt zo zonder naad door achter Contact.
-   Hij blijft donker genoeg voor witte tekst (AA). */
-.voet::before {
-  content: '';
-  position: absolute;
-  inset: auto 0 0;
-  height: 48rem;
-  background: radial-gradient(ellipse 85% 100% at 60% 100%, rgba(255, 255, 255, .1), rgba(255, 255, 255, .04) 45%, rgba(255, 255, 255, 0) 100%);
-  pointer-events: none;
-}
+.voet { background: var(--zwart); }
 
 .voet__rij {
-  position: relative;
-  z-index: 1;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 1.5rem 3rem;
-  padding-block: 2rem 3rem;
+  padding-block: 2rem;
 }
 .voet__links,
 .voet__onder { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.75rem; }
@@ -67,4 +59,8 @@ export default {
 .voet__links a { font-weight: 600; }
 .voet__onder a { text-decoration-color: currentColor; }
 .voet a:hover { color: var(--merk); text-decoration-color: currentColor; }
+.voet .voet__logo { display: block; padding: clamp(1rem, 3vw, 3rem) var(--rand) clamp(1.5rem, 4vw, 4rem); }
+.voet__logo .merk { width: 100%; height: auto; color: #1f211f; transition: color .4s; }
+.voet__logo :deep(.merk__stip) { fill: var(--merk); }
+.voet__logo:hover .merk { color: var(--merk); }
 </style>

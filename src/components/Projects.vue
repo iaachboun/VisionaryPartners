@@ -1,7 +1,7 @@
 <template>
   <section id="projecten" class="projecten">
     <div class="wrap">
-      <h2 class="kop-l">Onze projecten</h2>
+      <h2 class="kop-l">Onze projecten<span class="punt">.</span></h2>
       <ul class="lijst">
         <li v-for="project in projecten" :key="project.url" class="project">
           <a class="project__link" :href="project.url" target="_blank" rel="noopener">
@@ -82,8 +82,6 @@ export default {
   text-underline-offset: .3em;
 }
 .project__link:hover .project__url { text-decoration-thickness: 4px; }
-
-.verborgen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 @media (min-width: 50rem) {
   .lijst { grid-template-columns: repeat(12, 1fr); row-gap: 6rem; }

@@ -1,10 +1,10 @@
 <template>
   <section id="top" class="hero">
-    <div class="hero__raster raster" aria-hidden="true"></div>
+    <img class="hero__merk" src="@/assets/merk/beeldmerk-3d.webp" alt="" width="1920" height="1067" fetchpriority="high">
     <div class="wrap hero__tekst">
-      <h1 class="kop-xl">Supersnel je website of app online</h1>
+      <h1 class="kop-xl">Jij hebt het idee. Wij zien je site al voor ons<span class="punt">.</span></h1>
       <div>
-        <p class="intro">Binnen twee weken staat je website of app live. Gebouwd door programmeurs met minstens acht jaar ervaring in hun vak.</p>
+        <p class="intro">Visionary Partners bouwt websites, webshops en apps. Supersnel online: binnen twee weken staat die van jou live, gebouwd door programmeurs met minstens acht jaar ervaring.</p>
         <div class="hero__knoppen">
           <a class="knop" href="#contact">Neem contact op</a>
           <a class="knop knop--lijn" href="#projecten">Bekijk ons werk</a>
@@ -14,7 +14,7 @@
 
     <div class="wrap werkplek">
       <div class="editor">
-        <p class="editor__tab">Planning.vue</p>
+        <p class="editor__tab"><Merk klein class="editor__merk"/>Planning.vue</p>
         <ol class="code" >
           <li :class="{ wacht: regel < 1 }"><b>&lt;script setup&gt;</b></li>
           <li :class="{ wacht: regel < 2 }"><i>const</i> titel = <label class="verborgen" for="hero-titel">Titel van de app</label><span class="tekenreeks">'<input
@@ -61,6 +61,7 @@
 
 <script>
 import Browservenster from '@/components/Browservenster';
+import Merk from '@/components/Merk';
 
 const REGELS = 12;
 
@@ -73,7 +74,7 @@ const VRIJ = [
 
 export default {
   name: 'Hero',
-  components: {Browservenster},
+  components: {Browservenster, Merk},
   data() {
     return {
       regel: 0, // tot welke coderegel de pagina is opgebouwd
@@ -137,11 +138,25 @@ export default {
 .hero {
   position: relative;
   margin-top: -5rem; /* de balk ligt over de hero heen */
-  padding: clamp(7.5rem, 10vw, 9rem) 0 clamp(4rem, 7vw, 6rem);
-  background: radial-gradient(60% 60% at 75% 70%, rgba(255, 255, 255, .09), rgba(255, 255, 255, 0) 100%), var(--zwart);
+  padding: 22rem 0 clamp(4rem, 7vw, 6rem);
+  overflow: hidden;
+  background: var(--zwart);
 }
 .hero > .wrap { position: relative; }
-.hero__raster { position: absolute; inset: 0; mask-image: linear-gradient(#000, transparent 85%); -webkit-mask-image: linear-gradient(#000, transparent 85%); }
+/* Ons logo als echt voorwerp, in dezelfde kleur als de muur. Loopt onderaan uit in het zwart. */
+.hero__merk {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100%;
+  max-width: none;
+  height: 25rem;
+  object-fit: cover;
+  object-position: 86% 50%;
+  --uit: linear-gradient(#000 72%, transparent);
+  -webkit-mask-image: var(--uit);
+  mask-image: var(--uit);
+}
 
 .hero__tekst { display: grid; gap: 1.75rem; margin-bottom: clamp(2.5rem, 4.5vw, 3.75rem); }
 .hero__knoppen { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
@@ -157,7 +172,11 @@ export default {
   background: #161716;
   overflow: hidden;
 }
+.editor__merk { width: auto; height: 1.35rem; }
 .editor__tab {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
   align-self: flex-start;
   padding: .7rem 1.1rem;
   border-bottom: 2px solid var(--merk);
@@ -225,7 +244,7 @@ export default {
 }
 .app--donker { --vlak: #1b1d1b; --tint: #292c29; --letter: #fff; }
 .app__kop { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; min-height: 3rem; }
-.app__titel { font: 800 clamp(1.4rem, 2.5vw, 2.25rem)/1.1 var(--kop); letter-spacing: -.015em; overflow-wrap: anywhere; }
+.app__titel { font: 700 clamp(1.3rem, 2.2vw, 2rem)/1.2 var(--kop); letter-spacing: -.02em; overflow-wrap: anywhere; }
 .app__knop {
   min-height: 2.75rem;
   padding: 0 1.1rem;
@@ -265,15 +284,21 @@ export default {
 /* Bij het laden bouwt de app zich op terwijl de code verschijnt. */
 .wacht { visibility: hidden; }
 
-.verborgen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-
 /* Op een telefoon zijn de dagen te smal voor liggende tekst. */
 @media (max-width: 40rem) {
   .afspraak { padding: .45rem .35rem; writing-mode: vertical-rl; font-size: .75rem; }
 }
 
 @media (min-width: 60rem) {
-  .hero__tekst { grid-template-columns: 7fr 4fr; gap: 4rem; align-items: end; }
+  .hero { padding-top: clamp(8.5rem, 11vw, 10.5rem); }
+  .hero__merk { height: auto; aspect-ratio: 1920 / 1067; left: 50%; right: auto; width: 100%; max-width: 92rem; transform: translateX(-50%); }
+  /* Links wat donkerder, zodat het logo en de kop goed leesbaar blijven. */
+  .hero__merk { --uit: linear-gradient(#000 72%, transparent), linear-gradient(90deg, rgba(0, 0, 0, .45), #000 55%); -webkit-mask-composite: source-in; mask-composite: intersect; }
+  .hero__tekst > * { max-width: 42rem; }
   .werkplek { grid-template-columns: 5fr 7fr; }
+}
+/* Breder dan het beeld: de zijkanten lopen uit in het zwart, zodat het merk naast de tekst blijft staan. */
+@media (min-width: 92rem) {
+  .hero__merk { width: 92rem; --uit: linear-gradient(#000 72%, transparent), linear-gradient(90deg, transparent, rgba(0, 0, 0, .55) 22%, #000 55%, #000 80%, transparent); }
 }
 </style>
