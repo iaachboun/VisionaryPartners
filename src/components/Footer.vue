@@ -4,11 +4,13 @@
       <a class="voet__logo" href="#top" aria-label="Visionary Partners, terug naar boven"><Merk/></a>
       <nav aria-label="Onderaan de pagina">
         <ul class="voet__links">
-          <li v-for="link in links" :key="link.id"><a :href="'#' + link.id">{{ link.tekst }}</a></li>
+          <li v-for="link in links" :key="link.id"><a :href="(link.id === 'contact' ? '' : basis) + '#' + link.id">{{ link.tekst }}</a></li>
+          <li><a href="/website-laten-maken-utrecht/">Website laten maken in Utrecht</a></li>
         </ul>
       </nav>
       <div class="voet__onder">
         <p>© {{ jaar }} Visionary Partners</p>
+        <p>Pecanlaan 14, 3545 AE Utrecht</p>
         <a href="/Algemene-voorwaarden-2024.pdf" download="visionarypartners-algemene-voorwaarden">Algemene voorwaarden (pdf)</a>
       </div>
     </div>
@@ -21,6 +23,10 @@ import Merk from '@/components/Merk';
 export default {
   name: 'Footer',
   components: {Merk},
+  props: {
+    // Op een pagina met een eigen adres is dit '/', zodat de links naar de secties op de homepage wijzen.
+    basis: {type: String, default: ''},
+  },
   data() {
     return {
       jaar: new Date().getFullYear(),

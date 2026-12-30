@@ -5,6 +5,7 @@
       <div>
         <h2 id="contact-kop" class="contact__kop">Let's Get Started</h2>
         <p class="intro contact__intro">Een website, webshop of app: schrijf kort wat je zoekt, dan nemen we contact met je op.</p>
+        <address class="contact__adres">Visionary Partners<br>Pecanlaan 14<br>3545 AE Utrecht</address>
       </div>
 
       <form class="formulier" :aria-busy="status === 'bezig' ? 'true' : 'false'" @submit.prevent="sendEmail">
@@ -111,6 +112,8 @@ export default {
 }
 
 .contact__intro { margin-top: 1.5rem; max-width: 26em; }
+
+.contact__adres { margin-top: 1.5rem; font-style: normal; }
 
 .formulier { display: grid; gap: 1.75rem; }
 
